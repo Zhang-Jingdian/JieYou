@@ -1,0 +1,327 @@
+/**
+ * ============================================================================
+ * 日记详情页面样式文件 - 汝青·雅调主题
+ * 解忧百宝箱小程序 - 日记详情页面UI样式定义
+ * 
+ * 样式模块：
+ * 1. 页面容器和基础布局
+ * 2. 顶部导航栏样式
+ * 3. 日记卡片样式
+ * 4. 内容展示样式
+ * 5. 底部操作按钮样式
+ * 6. 加载和错误状态样式
+ * 
+ * @author Zhang Jingdian
+ * @date 2025-09-13
+ * @version 1.0.0
+ * ============================================================================
+ */
+
+/* 引入统一的样式变量和基础样式 */
+@import '/styles/base.wxss';
+@import '/styles/variables.wxss';
+
+/* ============================================================================
+   1. 页面容器和基础布局
+   ============================================================================ */
+.detail-container {
+  min-height: 100vh;
+  background: #ffffff;
+  display: flex;
+  flex-direction: column;
+}
+
+.detail-content {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+}
+
+
+
+/* ============================================================================
+   2. 顶部导航栏样式
+   ============================================================================ */
+.detail-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: var(--spacing-lg) var(--spacing-lg) var(--spacing-md);
+  background: var(--bg-primary);
+  position: sticky;
+  top: 0;
+  z-index: 100;
+}
+
+.header-left {
+  display: flex;
+  align-items: center;
+  gap: var(--spacing-md);
+}
+
+.back-btn {
+  font-size: 48rpx;
+  color: var(--primary);
+  font-weight: var(--font-weight-bold);
+  padding: var(--spacing-xs);
+  border-radius: var(--border-radius-sm);
+  transition: all var(--transition-fast) var(--ease-in-out);
+}
+
+.back-btn:active {
+  background: var(--primary-5);
+  transform: scale(0.95);
+}
+
+.header-title {
+  font-size: var(--font-size-lg);
+  font-weight: var(--font-weight-semibold);
+  color: var(--text);
+}
+
+.header-right .edit-btn {
+  font-size: var(--font-size-md);
+  color: var(--primary);
+  font-weight: var(--font-weight-medium);
+  padding: var(--spacing-sm) var(--spacing-md);
+  border-radius: var(--border-radius-md);
+  background: var(--primary-5);
+  transition: all var(--transition-fast) var(--ease-in-out);
+}
+
+.header-right .edit-btn:active {
+  background: var(--primary-10);
+  transform: scale(0.95);
+}
+
+/* ============================================================================
+   3. 日记卡片样式
+   ============================================================================ */
+.diary-card {
+  margin: var(--spacing-lg);
+  border-radius: var(--border-radius-lg);
+  overflow: hidden;
+  flex: 1;
+}
+
+.diary-title-section {
+  padding: var(--spacing-xl) var(--spacing-xl) var(--spacing-lg);
+  background: linear-gradient(135deg, var(--primary-5), var(--accent-5));
+}
+
+.diary-title {
+  font-size: var(--font-size-xl);
+  font-weight: var(--font-weight-bold);
+  color: var(--text);
+  line-height: 1.4;
+  word-break: break-word;
+}
+
+/* ============================================================================
+   4. 元信息样式
+   ============================================================================ */
+.diary-meta {
+  padding: var(--spacing-lg) var(--spacing-xl);
+}
+
+.meta-item {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: var(--spacing-md);
+}
+
+.meta-item:last-child {
+  margin-bottom: 0;
+}
+
+.meta-label {
+  font-size: var(--font-size-sm);
+  color: var(--text-secondary);
+  font-weight: var(--font-weight-medium);
+}
+
+.meta-value {
+  font-size: var(--font-size-sm);
+  color: var(--text);
+  font-weight: var(--font-weight-normal);
+}
+
+.mood-display {
+  display: flex;
+  align-items: center;
+  gap: var(--spacing-sm);
+}
+
+.mood-emoji {
+  font-size: var(--font-size-lg);
+}
+
+.mood-text {
+  font-size: var(--font-size-sm);
+  color: var(--text);
+  font-weight: var(--font-weight-medium);
+}
+
+/* ============================================================================
+   5. 内容展示样式
+   ============================================================================ */
+.diary-content-section {
+  padding: var(--spacing-lg) var(--spacing-xl);
+  flex: 1;
+}
+
+.content-label {
+  font-size: var(--font-size-sm);
+  color: var(--text-secondary);
+  font-weight: var(--font-weight-medium);
+  margin-bottom: var(--spacing-md);
+  display: block;
+}
+
+.diary-content {
+  background: var(--bg-primary);
+  border-radius: var(--border-radius-md);
+  padding: var(--spacing-lg);
+  min-height: 300rpx;
+}
+
+.content-text {
+  font-size: var(--font-size-md);
+  color: var(--text);
+  line-height: 1.6;
+  word-break: break-word;
+  white-space: pre-wrap;
+}
+
+.content-textarea {
+  width: 100%;
+  background: var(--bg-primary);
+  border-radius: var(--border-radius-md);
+  padding: var(--spacing-lg);
+  min-height: 300rpx;
+  font-size: var(--font-size-md);
+  color: var(--text);
+  line-height: 1.6;
+  box-sizing: border-box;
+}
+
+.content-textarea:focus {
+  border-color: var(--primary);
+  outline: none;
+}
+
+/* ============================================================================
+   6. 底部操作按钮样式
+   ============================================================================ */
+.detail-footer {
+  padding: var(--spacing-lg);
+  background: var(--bg-primary);
+  display: flex;
+  gap: var(--spacing-md);
+}
+
+.action-btn {
+  flex: 1;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--spacing-sm);
+  padding: var(--spacing-lg);
+  border-radius: var(--border-radius-md);
+  font-size: var(--font-size-md);
+  font-weight: var(--font-weight-medium);
+  border: none;
+  transition: all var(--transition-fast) var(--ease-in-out);
+}
+
+.action-btn.edit-btn {
+  background: var(--primary);
+  color: var(--white);
+}
+
+.action-btn.edit-btn:active {
+  background: var(--primary-dark);
+  transform: scale(0.98);
+}
+
+.action-btn.delete-btn {
+  background: var(--error-5);
+  color: var(--error);
+  border: 1rpx solid var(--error-20);
+}
+
+.action-btn.delete-btn:active {
+  background: var(--error-10);
+  transform: scale(0.98);
+}
+
+.btn-icon {
+  font-size: var(--font-size-md);
+}
+
+.btn-text {
+  font-size: var(--font-size-md);
+}
+
+/* ============================================================================
+   7. 加载和错误状态样式
+   ============================================================================ */
+.loading-container {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: var(--spacing-lg);
+}
+
+.loading-spinner {
+  width: 60rpx;
+  height: 60rpx;
+  border: 4rpx solid var(--border-light);
+  border-top: 4rpx solid var(--primary);
+  border-radius: var(--border-radius-round);
+  animation: spin 1s linear infinite;
+}
+
+@keyframes spin {
+  0% { transform: rotate(0deg); }
+  100% { transform: rotate(360deg); }
+}
+
+.loading-text {
+  font-size: var(--font-size-md);
+  color: var(--text-secondary);
+}
+
+.error-container {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: var(--spacing-xl);
+  padding: var(--spacing-xl);
+}
+
+.error-text {
+  font-size: var(--font-size-lg);
+  color: var(--text-secondary);
+  text-align: center;
+}
+
+.error-btn {
+  padding: var(--spacing-md) var(--spacing-xl);
+  background: var(--primary);
+  color: var(--white);
+  border-radius: var(--border-radius-md);
+  font-size: var(--font-size-md);
+  font-weight: var(--font-weight-medium);
+  border: none;
+}
+
+.error-btn:active {
+  background: var(--primary-dark);
+  transform: scale(0.98);
+}

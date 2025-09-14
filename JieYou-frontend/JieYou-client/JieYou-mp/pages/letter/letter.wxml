@@ -1,0 +1,111 @@
+<!--书信邮局页面-->
+<view class="letter-container">
+  <!-- 顶部导航 -->
+  <view class="header">
+    <view class="nav-icons">
+      <view class="nav-item {{activeTab === 'write' ? 'active' : ''}}" bindtap="switchTab" data-tab="write">
+        <view class="icon-circle write-icon">
+          <image src="/images/letter/write-icon.svg" class="nav-icon"></image>
+        </view>
+        <text class="nav-text">写信</text>
+      </view>
+      <view class="nav-item {{activeTab === 'mailbox' ? 'active' : ''}}" bindtap="switchTab" data-tab="mailbox">
+        <view class="icon-circle mailbox-icon">
+          <image src="/images/letter/mailbox-icon.svg" class="nav-icon"></image>
+        </view>
+        <text class="nav-text">邮筒</text>
+      </view>
+      <view class="nav-item {{activeTab === 'inbox' ? 'active' : ''}}" bindtap="switchTab" data-tab="inbox">
+        <view class="icon-circle inbox-icon">
+          <image src="/images/letter/inbox-icon.svg" class="nav-icon"></image>
+        </view>
+        <text class="nav-text">信箱</text>
+      </view>
+    </view>
+  </view>
+
+  <!-- 写信界面 -->
+  <view class="write-section" wx:if="{{activeTab === 'write'}}">
+    <view class="write-header">
+      <text class="write-title">给TA写信</text>
+      <view class="eye-icon">
+        <image src="/images/letter/eye-icon.svg" class="eye-image"></image>
+      </view>
+    </view>
+    <view class="letter-form">
+      <view class="greeting">亲爱的过客朋友：</view>
+      <textarea 
+        class="letter-textarea" 
+        placeholder="第一封信总是很难，\n不如聊聊你最近看过的一本书，\n或者一部印象深刻的电影，\n说不定TA也看过呢？"
+        value="{{letterContent}}"
+        bindinput="onLetterInput"
+        maxlength="1000">
+      </textarea>
+      <view class="letter-footer">
+        <view class="tips">
+          <text class="tip-text">温馨提示：</text>
+        </view>
+        <view class="signature">
+          <text class="signature-text">陌生的过客</text>
+          <text class="date">{{currentDate}}</text>
+        </view>
+      </view>
+      <button class="send-btn" bindtap="sendLetter">发送书信</button>
+    </view>
+  </view>
+
+  <!-- 邮筒界面（已发送的信件） -->
+  <view class="mailbox-section" wx:if="{{activeTab === 'mailbox'}}">
+    <view class="section-header">
+      <text class="section-title">已发送</text>
+    </view>
+    <view class="letter-list">
+      <view class="letter-item" wx:for="{{sentLetters}}" wx:key="id" bindtap="viewLetterDetail" data-letter="{{item}}">
+        <view class="letter-preview">
+          <view class="letter-icon">
+            <image src="/images/letter/letter-icon.svg" class="letter-image"></image>
+          </view>
+          <view class="letter-info">
+            <view class="letter-title">过客·{{item.id.toString().padStart(3, '0')}}</view>
+            <view class="letter-status status-{{getStatusClass(item.status)}}">{{getStatusText(item.status)}}</view>
+          </view>
+        </view>
+        <view class="letter-content-preview">{{item.user_content.substring(0, 50)}}{{item.user_content.length > 50 ? '...' : ''}}</view>
+        <view class="letter-date">{{formatDate(item.created_at)}}</view>
+        <view class="status-indicator" wx:if="{{item.status === '已回'}}">
+          <text class="reply-tag">有回信</text>
+        </view>
+      </view>
+    </view>
+  </view>
+
+  <!-- 信箱界面（收到的回信） -->
+  <view class="inbox-section" wx:if="{{activeTab === 'inbox'}}">
+    <view class="section-header">
+      <text class="section-title">收到的回信</text>
+    </view>
+    <view class="letter-list">
+      <view class="letter-item" wx:for="{{inboxLetters}}" wx:key="id" bindtap="viewLetterDetail" data-letter="{{item}}">
+        <view class="letter-preview">
+          <view class="letter-icon">
+            <image src="/images/letter/reply-icon.svg" class="letter-image"></image>
+          </view>
+          <view class="letter-info">
+            <view class="letter-title">回信·{{item.id.toString().padStart(3, '0')}}</view>
+            <view class="letter-from">来自咨询师</view>
+          </view>
+        </view>
+        <view class="letter-content-preview">{{item.consultant_content.substring(0, 50)}}{{item.consultant_content.length > 50 ? '...' : ''}}</view>
+        <view class="letter-date">{{formatDate(item.updated_at)}}</view>
+      </view>
+    </view>
+  </view>
+
+  <!-- 空状态 -->
+  <view class="empty-state" wx:if="{{(activeTab === 'mailbox' && sentLetters.length === 0) || (activeTab === 'inbox' && inboxLetters.length === 0)}}">
+    <view class="empty-icon">
+      <image src="/images/letter/empty-icon.svg" class="empty-image"></image>
+    </view>
+    <text class="empty-text">{{activeTab === 'mailbox' ? '还没有发送过书信' : '还没有收到回信'}}</text>
+  </view>
+</view>

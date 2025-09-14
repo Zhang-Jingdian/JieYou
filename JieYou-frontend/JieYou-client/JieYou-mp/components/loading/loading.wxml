@@ -1,0 +1,36 @@
+<!--加载组件-->
+<view class="loading-container {{show ? 'show' : ''}}" wx:if="{{show}}">
+  <!-- 遮罩层 -->
+  <view class="loading-mask" 
+        wx:if="{{mask}}"
+        style="background-color: rgba(0, 0, 0, {{maskOpacity}})"
+        bindtap="onMaskTap">
+  </view>
+  
+  <!-- 加载内容 -->
+  <view class="loading-content {{size}}">
+    <!-- Spinner 加载动画 -->
+    <view class="loading-spinner {{size}}" 
+          wx:if="{{type === 'spinner'}}"
+          style="border-top-color: {{color}}">
+    </view>
+    
+    <!-- Dots 加载动画 -->
+    <view class="loading-dots {{size}}" wx:if="{{type === 'dots'}}">
+      <view class="dot" style="background-color: {{color}}"></view>
+      <view class="dot" style="background-color: {{color}}"></view>
+      <view class="dot" style="background-color: {{color}}"></view>
+    </view>
+    
+    <!-- Pulse 加载动画 -->
+    <view class="loading-pulse {{size}}" 
+          wx:if="{{type === 'pulse'}}"
+          style="background-color: {{color}}">
+    </view>
+    
+    <!-- 加载文本 -->
+    <view class="loading-text {{size}}" wx:if="{{text}}">
+      {{text}}
+    </view>
+  </view>
+</view>

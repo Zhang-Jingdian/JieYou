@@ -1,0 +1,362 @@
+/**
+ * ============================================================================
+ * 个人中心页面样式文件
+ * 解忧百宝箱小程序 - 用户个人信息展示和管理界面
+ * 
+ * 样式模块：
+ * 1. 页面布局 - 整体容器和结构布局
+ * 2. 用户信息卡片 - 头像、昵称、个人资料展示
+ * 3. 统计数据展示 - 情绪记录、信件、测试等数据统计
+ * 4. 功能菜单区域 - 导航菜单和操作按钮
+ * 5. 响应式适配 - 多屏幕尺寸适配
+ * 6. 交互动效 - 点击反馈和状态变化
+ * 
+ * 设计特色：
+ * - 现代化卡片设计
+ * - 渐变色彩搭配
+ * - 毛玻璃效果
+ * - 流畅的交互动画
+ * 
+ * @author Zhang Jingdian
+ * @date 2025-09-13
+ * @version 1.0.0
+ * ============================================================================
+ */
+
+/* 使用全局样式变量（已通过app.wxss引入） */
+
+.profile-container {
+  min-height: 100vh;
+  background: var(--bg);
+  padding-bottom: 40rpx;
+}
+
+/* 头部用户信息区域 */
+.header-section {
+  padding: 60rpx 40rpx 40rpx;
+  position: relative;
+  z-index: 1;
+}
+
+.user-card {
+  background: rgba(255, 255, 255, 0.95);
+  border-radius: 32rpx;
+  padding: 40rpx;
+  box-shadow: 0 16rpx 48rpx rgba(164, 198, 195, 0.15);
+  backdrop-filter: blur(20rpx);
+  transition: all 0.3s ease;
+  animation: slideInDown 0.6s ease-out;
+  margin: 40rpx;
+  margin-top: 80rpx;
+}
+
+.user-card:active {
+  transform: scale(0.98);
+}
+
+/* 用户信息区域 */
+.user-info {
+  display: flex;
+  align-items: center;
+}
+
+.user-avatar {
+  width: 120rpx;
+  height: 120rpx;
+  border-radius: 60rpx;
+  border: 6rpx solid var(--border);
+  box-shadow: 0 8rpx 24rpx rgba(164, 198, 195, 0.2);
+  margin-right: 32rpx;
+}
+
+.user-details {
+  flex: 1;
+}
+
+.user-name {
+  display: block;
+  font-size: 36rpx;
+  font-weight: bold;
+  color: var(--text);
+  margin-bottom: 8rpx;
+}
+
+.user-desc {
+  display: block;
+  font-size: 28rpx;
+  color: var(--text-secondary);
+  line-height: 1.4;
+  margin-bottom: 12rpx;
+}
+
+/* 心理健康进度条样式 */
+.psychology-score {
+  margin-top: 8rpx;
+}
+
+.score-label {
+  font-size: 24rpx;
+  color: var(--accent);
+  font-weight: 600;
+  margin-bottom: 8rpx;
+}
+
+.progress-container {
+  display: flex;
+  align-items: center;
+  gap: 12rpx;
+}
+
+.custom-progress {
+  flex: 1;
+}
+
+.progress-bg {
+  width: 100%;
+  height: 12rpx;
+  background-color: var(--secondary);
+  border-radius: 20rpx;
+  overflow: hidden;
+}
+
+.progress-fill {
+  height: 100%;
+  background-color: var(--primary);
+  border-radius: 20rpx;
+  transition: width 0.3s ease;
+}
+
+.score-text {
+  font-size: 24rpx;
+  color: var(--complement);
+  font-weight: 600;
+  min-width: 60rpx;
+}
+
+/* 功能菜单区域 */
+.menu-section {
+  position: relative;
+  z-index: 1;
+  margin: 0 40rpx 40rpx;
+  animation: fadeInUp 0.6s ease-out 0.4s both;
+}
+
+/* 第二个菜单区域增加上边距 */
+.menu-section:nth-child(3) {
+  margin-top: 20rpx;
+}
+
+.section-title {
+  display: block;
+  font-size: 28rpx;
+  font-weight: bold;
+  color: var(--complement);
+  margin-bottom: 20rpx;
+  padding-left: 20rpx;
+  position: relative;
+}
+
+.section-title::before {
+  content: '';
+  position: absolute;
+  left: 0;
+  top: 50%;
+  transform: translateY(-50%);
+  width: 6rpx;
+  height: 24rpx;
+  background: var(--accent);
+  border-radius: 3rpx;
+}
+
+.menu-list {
+  background: rgba(255, 255, 255, 0.95);
+  border-radius: 32rpx;
+  padding: 20rpx;
+  box-shadow: 0 16rpx 48rpx rgba(164, 198, 195, 0.15);
+  backdrop-filter: blur(20rpx);
+}
+
+.menu-item {
+  display: flex;
+  align-items: center;
+  padding: 32rpx 24rpx;
+  margin-bottom: 2rpx;
+  border-radius: 20rpx;
+  transition: all 0.3s ease;
+  cursor: pointer;
+  position: relative;
+  overflow: hidden;
+}
+
+.menu-item::before {
+  content: '';
+  position: absolute;
+  left: 0;
+  top: 0;
+  width: 0;
+  height: 100%;
+  background: linear-gradient(90deg, var(--accent), transparent);
+  transition: width 0.3s ease;
+  opacity: 0.1;
+}
+
+.menu-item:active {
+  transform: scale(0.98);
+  background: var(--secondary);
+}
+
+.menu-item:active::before {
+  width: 100%;
+}
+
+.menu-item:last-child {
+  margin-bottom: 0;
+}
+
+.menu-icon {
+  width: 80rpx;
+  height: 80rpx;
+  border-radius: 20rpx;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 36rpx;
+  margin-right: 24rpx;
+}
+
+.icon-image {
+  width: 36rpx;
+  height: 36rpx;
+}
+
+.menu-info {
+  flex: 1;
+}
+
+.menu-title {
+  display: block;
+  font-size: 32rpx;
+  font-weight: 600;
+  color: var(--text);
+  margin-bottom: 6rpx;
+  position: relative;
+  z-index: 1;
+}
+
+.menu-desc {
+  display: block;
+  font-size: 24rpx;
+  color: var(--text-secondary);
+  line-height: 1.4;
+}
+
+.menu-arrow {
+  font-size: 32rpx;
+  color: var(--text);
+  font-weight: bold;
+}
+
+/* 退出登录区域 */
+.logout-section {
+  position: relative;
+  z-index: 1;
+  margin: 0 40rpx 40rpx;
+  animation: fadeInUp 0.6s ease-out 0.6s both;
+}
+
+.logout-btn {
+  background: var(--error);
+  border-radius: 20rpx;
+  padding: 32rpx;
+  text-align: center;
+  color: white;
+  font-size: 32rpx;
+  font-weight: 600;
+  box-shadow: 0 12rpx 40rpx rgba(245, 34, 45, 0.2);
+  backdrop-filter: blur(20rpx);
+  transition: all 0.3s ease;
+  border: 1rpx solid rgba(245, 34, 45, 0.3);
+  position: relative;
+  overflow: hidden;
+}
+
+.logout-btn::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: -100%;
+  width: 100%;
+  height: 100%;
+  background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.2), transparent);
+  transition: left 0.6s ease;
+}
+
+.logout-btn:hover::before {
+  left: 100%;
+}
+
+.logout-btn:active {
+  transform: scale(0.98);
+  background: rgba(245, 34, 45, 0.8);
+  box-shadow: 0 8rpx 30rpx rgba(245, 34, 45, 0.3);
+}
+
+/* 响应式适配 */
+@media (max-width: 375px) {
+  .user-card {
+    padding: 30rpx;
+  }
+  
+  .user-avatar {
+    width: 100rpx;
+    height: 100rpx;
+  }
+  
+  .user-name {
+    font-size: 32rpx;
+  }
+  
+  .menu-item {
+    padding: 28rpx;
+  }
+  
+  .menu-icon {
+    width: 70rpx;
+    height: 70rpx;
+    font-size: 32rpx;
+  }
+}
+
+/* 动画效果 */
+@keyframes slideInDown {
+  from {
+    opacity: 0;
+    transform: translateY(-60rpx);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes slideInUp {
+  from {
+    opacity: 0;
+    transform: translateY(60rpx);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes fadeInUp {
+  from {
+    opacity: 0;
+    transform: translateY(40rpx);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}

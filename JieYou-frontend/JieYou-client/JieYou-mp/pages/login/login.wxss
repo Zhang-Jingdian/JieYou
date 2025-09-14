@@ -1,0 +1,178 @@
+/**
+ * ============================================================================
+ * 登录页面样式文件
+ * 解忧百宝箱小程序 - 登录界面样式定义
+ * 
+ * 样式模块：
+ * 1. 页面容器和布局样式
+ * 2. Logo和标题区域样式
+ * 3. 登录按钮和交互样式
+ * 4. 协议链接和文本样式
+ * 5. 背景装饰和动画效果
+ * 
+ * 设计特色：
+ * - 简洁优雅的登录界面
+ * - 渐变背景和视觉层次
+ * - 流畅的交互动画效果
+ * - 温馨友好的色彩搭配
+ * 
+ * @author Zhang Jingdian
+ * @date 2025-09-12
+ * @version 1.0.0
+ * ============================================================================
+ */
+
+/* ========== 页面容器样式 ========== */
+@import '/styles/base.wxss';
+@import '/styles/variables.wxss';
+
+.login-container {
+  min-height: 100vh;
+  background: var(--bg);
+  display: flex;
+  flex-direction: column;
+}
+
+/* ========== 主要内容区域样式 ========== */
+.login-content {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  padding: 80rpx 60rpx;
+}
+
+/* ========== Logo和标题区域样式 ========== */
+.header {
+  text-align: center;
+  margin-bottom: 120rpx;
+}
+
+.title {
+  font-size: 48rpx;
+  font-weight: bold;
+  color: var(--primary);
+  margin-bottom: 20rpx;
+  letter-spacing: 2rpx;
+}
+
+.subtitle {
+  font-size: 28rpx;
+  color: var(--text-secondary);
+  line-height: 1.5;
+}
+
+/* ========== 登录信息展示区域样式 ========== */
+.login-info {
+  margin-bottom: 80rpx;
+}
+
+.info-item {
+  display: flex;
+  align-items: center;
+  margin-bottom: 30rpx;
+  padding: 24rpx 20rpx;
+  background: var(--secondary);
+  border-radius: 20rpx;
+  border: 1rpx solid var(--border);
+  transition: all 0.3s ease;
+}
+
+.info-icon {
+  width: 44rpx;
+  height: 44rpx;
+  margin-right: 24rpx;
+}
+
+.info-text {
+  font-size: 28rpx;
+  color: var(--text);
+  flex: 1;
+  font-weight: 500;
+}
+
+/* ========== 登录按钮和交互样式 ========== */
+.login-actions {
+  margin-top: auto;
+}
+
+.login-btn {
+  width: 100%;
+  height: 100rpx;
+  background: var(--accent);
+  border: none;
+  border-radius: 50rpx;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin-bottom: 40rpx;
+  transition: all 0.3s ease;
+  min-height: 44px;
+}
+
+
+.login-btn-hover {
+  transform: translateY(-2rpx);
+  background: var(--accent-dark);
+}
+
+.btn-text {
+  font-size: 32rpx;
+  font-weight: 600;
+  color: var(--text);
+}
+
+/* 隐私提示 */
+.privacy-tip {
+  text-align: center;
+  font-size: 24rpx;
+  color: var(--text-secondary);
+  line-height: 1.6;
+}
+
+.link {
+  color: var(--accent);
+  text-decoration: underline;
+  margin: 0 8rpx;
+  font-weight: 600;
+}
+
+/* ========== 底部装饰区域样式 ========== */
+.footer {
+  text-align: center;
+  padding: 40rpx;
+}
+
+.footer-text {
+  font-size: 26rpx;
+  color: var(--text-secondary);
+  font-style: italic;
+  font-weight: 500;
+}
+
+/* 响应式适配 */
+@media screen and (max-height: 600px) {
+  .login-content {
+    padding: 40rpx 60rpx;
+  }
+  
+  .header {
+    margin-bottom: 60rpx;
+  }
+  
+  .login-info {
+    margin-bottom: 40rpx;
+  }
+  
+  .info-item {
+    margin-bottom: 20rpx;
+    padding: 16rpx;
+  }
+}
+
+/* 加载状态 */
+.login-btn[disabled] {
+  opacity: 0.6;
+  pointer-events: none;
+}
+

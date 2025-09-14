@@ -1,0 +1,746 @@
+/**
+ * ============================================================================
+ * 文章详情页样式文件
+ * 解忧百宝箱小程序 - 完整的文章阅读和互动界面
+ * 
+ * 样式模块：
+ * 1. 页面布局 - 整体容器和结构布局
+ * 2. 顶部作者栏 - 固定头部作者信息和关注按钮
+ * 3. 内容展示 - 文章标题、正文、图片轮播
+ * 4. 标签系统 - 文章标签的展示样式
+ * 5. 评论区域 - 评论列表和交互样式
+ * 6. 底部操作栏 - 点赞、收藏、评论输入
+ * 7. 响应式适配 - 多屏幕尺寸适配
+ * 8. 交互动效 - 点击反馈和状态变化
+ * 
+ * 设计特色：
+ * - 沉浸式阅读体验
+ * - 毛玻璃效果顶部栏
+ * - 渐变色彩搭配
+ * - 流畅的交互动画
+ * 
+ * @author Zhang Jingdian
+ * @date 2025-09-13
+ * @version 1.0.0
+ * ============================================================================
+ */
+
+/* 引入统一的样式变量和基础样式 */
+@import '/styles/base.wxss';
+@import '/styles/variables.wxss';
+
+/* ==================== 页面布局 ==================== */
+.detail-container {
+  display: flex;
+  flex-direction: column;
+  height: 100vh;
+  background-color: var(--background);
+}
+
+/* ==================== 顶部作者信息栏 ==================== */
+/* 固定定位的作者信息栏，包含毛玻璃效果和关注功能 */
+.fixed-author-header {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  z-index: 100;
+  background-color: var(--background-overlay);
+  backdrop-filter: blur(10px);
+  padding: 20rpx 30rpx;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.author-info {
+  display: flex;
+  align-items: center;
+  flex: 1;
+}
+
+.author-avatar {
+  width: 60rpx;
+  height: 60rpx;
+  border-radius: 50%;
+  margin-right: 16rpx;
+}
+
+.author-details {
+  flex: 1;
+}
+
+.author-name {
+  font-size: 26rpx;
+  font-weight: 600;
+  color: var(--text);
+  line-height: 1.2;
+}
+
+.post-time-header {
+  font-size: 22rpx;
+  color: var(--text-secondary);
+  margin-top: 4rpx;
+}
+
+.follow-btn {
+  padding: 12rpx 24rpx;
+  border-radius: 30rpx;
+  border: 1rpx solid var(--accent);
+}
+
+.follow {
+  color: var(--accent);
+  font-size: 24rpx;
+}
+
+.followed {
+  color: var(--text-secondary);
+  font-size: 24rpx;
+}
+
+.followed::before {
+  content: '✓ ';
+}
+
+/* ==================== 内容展示区域 ==================== */
+/* 文章主体内容区域，包含轮播图和文本内容 */
+.detail-content {
+  flex: 1;
+  padding-top: 120rpx;
+  padding-bottom: 140rpx;
+}
+
+/* 图片轮播组件 - 支持多图展示和全屏预览 */
+.post-swiper-container {
+  position: relative;
+  width: 100%;
+  height: 750rpx;
+  background-color: var(--gray-800);
+}
+
+.post-swiper {
+  width: 100%;
+  height: 100%;
+}
+
+.swiper-image {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+/* 轮播图片计数指示器 */
+.image-counter {
+  position: absolute;
+  top: 30rpx;
+  right: 30rpx;
+  background: rgba(0, 0, 0, 0.6);
+  color: var(--text-white);
+  padding: 8rpx 16rpx;
+  border-radius: 20rpx;
+  font-size: 24rpx;
+  z-index: 10;
+}
+
+/* 文章详细信息区域 */
+.post-info {
+  background-color: var(--bg-primary);
+  padding: 30rpx;
+}
+
+/* 作者用户信息展示 */
+.user-info {
+  display: flex;
+  align-items: center;
+  margin-bottom: 30rpx;
+}
+
+.user-avatar {
+  width: 80rpx;
+  height: 80rpx;
+  border-radius: 50%;
+  margin-right: 20rpx;
+}
+
+.user-details {
+  flex: 1;
+}
+
+.user-name {
+  font-size: 28rpx;
+  font-weight: 600;
+  color: var(--text);
+}
+
+/* 文章标题样式 - 突出显示重要性 */
+.post-title {
+  font-size: 32rpx;
+  font-weight: 700;
+  color: var(--text);
+  line-height: 1.4;
+  margin-bottom: 20rpx;
+}
+
+/* 文章正文内容 - 优化阅读体验 */
+.post-content {
+  font-size: 28rpx;
+  color: var(--text);
+  line-height: 1.6;
+  margin-bottom: 30rpx;
+  white-space: pre-wrap;
+}
+
+/* ==================== 标签系统 ==================== */
+/* 文章标签展示，支持多标签和渐变背景 */
+.post-tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 16rpx;
+  margin-bottom: 30rpx;
+}
+
+.tag-item {
+  background-color: var(--bg-secondary);
+  border-radius: 20rpx;
+  padding: 8rpx 16rpx;
+}
+
+.tag-text {
+  font-size: 22rpx;
+  color: var(--primary);
+}
+
+/* 文章发布时间信息 */
+.post-time {
+  font-size: 24rpx;
+  color: var(--text-secondary);
+  margin-bottom: 30rpx;
+}
+
+/* ==================== 底部操作栏 ==================== */
+/* 固定底部的评论输入和操作按钮区域 */
+.bottom-input-container {
+  position: fixed;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  z-index: 99;
+  background-color: var(--bg-primary);
+  box-shadow: 0 -2rpx 10rpx rgba(0, 0, 0, 0.1);
+}
+
+.bottom-input-bar {
+  display: flex;
+  align-items: center;
+  gap: 20rpx;
+  padding: 20rpx 30rpx;
+  min-height: 100rpx;
+}
+
+.comment-input-wrapper {
+  flex: 1;
+  height: 60rpx;
+  display: flex;
+  align-items: center;
+}
+
+.comment-input {
+  width: 100%;
+  height: 60rpx;
+  font-size: 26rpx;
+  color: var(--text);
+  background: transparent;
+  line-height: 60rpx;
+  text-align: left;
+  padding: 0;
+  border: none;
+  outline: none;
+}
+
+.action-buttons {
+  display: flex;
+  gap: 20rpx;
+  align-items: center;
+}
+
+.action-btn {
+  display: flex;
+  flex-direction: row;
+  align-items: center;
+  gap: 8rpx;
+  padding: 8rpx 12rpx;
+  min-width: 60rpx;
+  justify-content: center;
+  height: 60rpx;
+  border-radius: 30rpx;
+}
+
+.action-icon {
+  width: 32rpx;
+  height: 32rpx;
+  color: var(--text-secondary);
+  transition: all 0.3s ease;
+}
+
+.action-icon.liked {
+  color: var(--accent);
+}
+
+.action-icon.collected {
+  color: var(--warning);
+}
+
+.action-count {
+  font-size: 20rpx;
+  color: var(--text-secondary);
+}
+
+/* ==================== 响应式适配 ==================== */
+/* 小屏幕设备适配 - 优化移动端显示效果 */
+@media screen and (max-width: 750rpx) {
+  .fixed-author-header {
+    padding: 15rpx 20rpx;
+  }
+  
+  .author-avatar {
+    width: 50rpx;
+    height: 50rpx;
+  }
+  
+  .author-name {
+    font-size: 24rpx;
+  }
+  
+  .post-time-header {
+    font-size: 20rpx;
+  }
+  
+  .follow-btn {
+    padding: 10rpx 20rpx;
+  }
+  
+  .post-info {
+    padding: 20rpx;
+  }
+  
+  .post-title {
+    font-size: 30rpx;
+  }
+  
+  .post-content {
+    font-size: 26rpx;
+  }
+  
+  .bottom-input-bar {
+    padding: 15rpx 20rpx;
+    gap: 15rpx;
+  }
+  
+  .comment-input {
+    height: 50rpx;
+    font-size: 24rpx;
+  }
+  
+  .action-icon {
+    font-size: 28rpx;
+  }
+  
+  .action-btn {
+    min-width: 50rpx;
+    padding: 6rpx;
+  }
+}
+
+/* 大屏幕设备适配 - 限制最大宽度和居中显示 */
+@media screen and (min-width: 1200rpx) {
+  .detail-container {
+    max-width: 1200rpx;
+    margin: 0 auto;
+  }
+  
+  .fixed-author-header {
+    max-width: 1200rpx;
+    left: 50%;
+    transform: translateX(-50%);
+  }
+  
+  .bottom-input-bar {
+    max-width: 1200rpx;
+    left: 50%;
+    transform: translateX(-50%);
+  }
+}
+
+.post-image {
+  width: 100%;
+  border-radius: 16rpx;
+  box-shadow: 0 4rpx 12rpx rgba(0, 0, 0, 0.1);
+}
+
+/* 文章内容 */
+.post-content {
+  font-size: 30rpx;
+  line-height: 1.6;
+  color: #333;
+  padding: 0 30rpx 30rpx;
+  background-color: #fff;
+  margin-bottom: 20rpx;
+}
+
+/* 标签 */
+.post-tags {
+  display: flex;
+  flex-wrap: wrap;
+  padding: 0 30rpx 30rpx;
+  background-color: #fff;
+  margin-bottom: 20rpx;
+}
+
+.tag-item {
+  background: linear-gradient(135deg, var(--background-light) 0%, var(--background) 100%);
+  color: var(--text-secondary);
+  font-size: 24rpx;
+  padding: 8rpx 16rpx;
+  border-radius: 20rpx;
+  margin-right: 16rpx;
+  margin-bottom: 12rpx;
+  font-weight: 500;
+}
+
+/* 互动数据 */
+.post-stats {
+  display: flex;
+  justify-content: space-around;
+  padding: 30rpx;
+  background-color: var(--bg-primary);
+  margin-bottom: 20rpx;
+  border-radius: 16rpx;
+  margin: 0 20rpx 20rpx;
+  box-shadow: 0 2rpx 8rpx rgba(0, 0, 0, 0.05);
+}
+
+.stat-item {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+.stat-icon {
+  font-size: 32rpx;
+  margin-bottom: 8rpx;
+}
+
+.stat-text {
+  font-size: 24rpx;
+  color: var(--text-secondary);
+  font-weight: 500;
+}
+
+/* ==================== 评论区域 ==================== */
+/* 评论列表和交互功能的完整样式 */
+.comments-section {
+  background-color: var(--bg-primary);
+  margin: 0 20rpx;
+  border-radius: 16rpx;
+  padding: 30rpx;
+}
+
+.comments-header {
+  margin-bottom: 30rpx;
+  padding-bottom: 20rpx;
+}
+
+.comments-title {
+  font-size: 32rpx;
+  font-weight: 600;
+  color: var(--text);
+}
+
+.comment-item {
+  display: flex;
+  margin-bottom: 30rpx;
+  padding-bottom: 30rpx;
+}
+
+.comment-item:last-child {
+  border-bottom: none;
+  margin-bottom: 0;
+  padding-bottom: 0;
+}
+
+.comment-avatar {
+  width: 60rpx;
+  height: 60rpx;
+  border-radius: 50%;
+  margin-right: 20rpx;
+}
+
+.comment-content {
+  flex: 1;
+}
+
+.comment-user {
+  font-size: 26rpx;
+  font-weight: 600;
+  color: var(--text);
+  margin-bottom: 8rpx;
+}
+
+.comment-text {
+  font-size: 28rpx;
+  color: var(--text);
+  line-height: 1.5;
+  margin-bottom: 12rpx;
+}
+
+.comment-actions {
+  display: flex;
+  align-items: center;
+  gap: 20rpx;
+  margin-top: 8rpx;
+}
+
+.comment-time {
+  font-size: 22rpx;
+  color: var(--text-secondary);
+}
+
+.comment-reply {
+  font-size: 22rpx;
+  color: var(--text-secondary);
+  cursor: pointer;
+}
+
+.comment-reply:hover {
+  color: var(--primary);
+}
+
+.reply-text {
+  font-size: 22rpx;
+}
+
+.comment-like {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  min-width: 60rpx;
+}
+
+.like-icon {
+  width: 28rpx;
+  height: 28rpx;
+  margin-bottom: 4rpx;
+  transition: all 0.3s ease;
+}
+
+.like-icon.liked {
+  filter: brightness(0) saturate(100%) invert(64%) sepia(97%) saturate(1352%) hue-rotate(318deg) brightness(99%) contrast(96%);
+  transform: scale(1.2);
+}
+
+.like-count {
+  font-size: 20rpx;
+  color: var(--text-secondary);
+}
+
+.no-comments {
+  text-align: center;
+  padding: 60rpx 0;
+}
+
+/* ==================== 楼中楼回复样式 ==================== */
+.reply-list {
+  margin-top: 20rpx;
+  padding-left: 20rpx;
+}
+
+.reply-item {
+  display: flex;
+  margin-bottom: 20rpx;
+  padding-bottom: 15rpx;
+}
+
+.reply-item:last-child {
+  border-bottom: none;
+  margin-bottom: 0;
+  padding-bottom: 0;
+}
+
+.reply-avatar {
+  width: 50rpx;
+  height: 50rpx;
+  border-radius: 50%;
+  margin-right: 15rpx;
+}
+
+.reply-content {
+  flex: 1;
+}
+
+.reply-user {
+  display: flex;
+  align-items: center;
+  gap: 10rpx;
+  margin-bottom: 6rpx;
+}
+
+.reply-username {
+  font-size: 24rpx;
+  font-weight: 600;
+  color: var(--text);
+}
+
+.reply-to {
+  font-size: 22rpx;
+  color: var(--text-secondary);
+}
+
+.reply-text {
+  font-size: 26rpx;
+  color: var(--text);
+  line-height: 1.4;
+  margin-bottom: 8rpx;
+}
+
+.reply-actions {
+  display: flex;
+  align-items: center;
+  gap: 15rpx;
+}
+
+.reply-time {
+  font-size: 20rpx;
+  color: var(--text-secondary);
+}
+
+.reply-reply {
+  font-size: 20rpx;
+  color: var(--text-secondary);
+  cursor: pointer;
+}
+
+.reply-reply:hover {
+  color: var(--primary);
+}
+
+
+
+/* ==================== 关注按钮开发中样式 ==================== */
+.follow-btn.disabled {
+  background-color: var(--bg-secondary);
+  border: 1rpx solid var(--border);
+  cursor: not-allowed;
+}
+
+.developing {
+  color: var(--text-secondary);
+  font-size: 24rpx;
+}
+
+.no-comments-text {
+  font-size: 28rpx;
+  color: var(--text-secondary);
+}
+
+/* 底部固定操作按钮栏 */
+.detail-footer {
+  background-color: var(--bg-primary);
+  position: fixed;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  z-index: 100;
+}
+
+.footer-actions {
+  display: flex;
+  justify-content: space-around;
+  padding: 20rpx 0;
+}
+
+.action-btn {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: 10rpx 20rpx;
+  border-radius: 12rpx;
+  transition: all 0.3s ease;
+}
+
+.action-btn:active {
+  background-color: var(--bg-secondary);
+  transform: scale(0.95);
+}
+
+.action-icon {
+  width: 32rpx;
+  height: 32rpx;
+  margin-bottom: 6rpx;
+  transition: all 0.3s ease;
+}
+
+.action-icon.liked {
+  filter: brightness(0) saturate(100%) invert(64%) sepia(97%) saturate(1352%) hue-rotate(318deg) brightness(99%) contrast(96%);
+  transform: scale(1.2);
+}
+
+.action-text {
+  font-size: 22rpx;
+  color: var(--text-secondary);
+  font-weight: 500;
+}
+
+/* 评论输入框和发送按钮区域 */
+.comment-input-area {
+  display: flex;
+  align-items: center;
+  padding: 20rpx 30rpx;
+  background-color: var(--bg-secondary);
+}
+
+.comment-input {
+  flex: 1;
+  background-color: var(--bg-primary);
+  border: 1rpx solid var(--border);
+  border-radius: 25rpx;
+  padding: 16rpx 24rpx;
+  font-size: 28rpx;
+  margin-right: 20rpx;
+}
+
+.send-btn {
+  background: linear-gradient(135deg, var(--primary) 0%, var(--primary-warm) 100%);
+  border-radius: 25rpx;
+  padding: 16rpx 32rpx;
+  box-shadow: 0 4rpx 12rpx rgba(164, 198, 195, 0.3);
+}
+
+.send-text {
+  color: var(--text);
+  font-size: 26rpx;
+  font-weight: 600;
+}
+
+/* ==================== 移动端响应式 ==================== */
+/* 针对小屏幕的进一步优化 */
+@media (max-width: 750rpx) {
+  .post-title {
+    font-size: 32rpx;
+  }
+  
+  .post-content {
+    font-size: 28rpx;
+  }
+  
+  .user-avatar {
+    width: 70rpx;
+    height: 70rpx;
+  }
+  
+  .comment-avatar {
+    width: 50rpx;
+    height: 50rpx;
+  }
+}

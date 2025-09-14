@@ -1,0 +1,162 @@
+<!-- 
+============================================================================
+个人中心页面模板
+解忧百宝箱小程序 - 用户个人信息展示和功能导航界面
+
+功能模块：
+1. 用户信息展示卡片
+2. 功能菜单导航
+3. 退出登录操作
+4. 通用组件引用
+
+@author Zhang Jingdian
+@date 2025-09-13
+@version 1.0.0
+============================================================================
+-->
+<view class="profile-container">
+  <!-- ============================================================================
+       用户信息展示区域
+       ============================================================================ -->
+  
+  <view class="user-card" bindtap="editProfile">
+    <!-- 用户头像和基本信息 -->
+    <view class="user-info">
+      <!-- 用户头像 -->
+      <image class="user-avatar" src="{{userInfo.avatar || '/images/default-avatar.svg'}}" mode="aspectFill"></image>
+      
+      <!-- 用户详细信息 -->
+      <view class="user-details">
+        <text class="user-name">{{userInfo.nickName || '未设置昵称'}}</text>
+        <text class="user-desc">让心灵找到温暖的港湾</text>
+        <!-- 心理健康进度条 -->
+        <view class="psychology-score">
+          <view class="progress-container">
+            <view class="custom-progress">
+              <view class="progress-bg">
+                <view class="progress-fill" style="width: {{(psychologyScore || 10) * 10}}\%"></view>
+              </view>
+            </view>
+          </view>
+        </view>
+      </view>
+    </view>
+  </view>
+
+  <!-- ============================================================================
+       个人数据功能区域
+       ============================================================================ -->
+  <view class="menu-section">
+    <view class="section-title">我的数据</view>
+    <view class="menu-list">
+      <!-- 我的情绪菜单项 -->
+      <view class="menu-item" bindtap="navigateToMyEmotions">
+        <view class="menu-icon emotion-icon">
+          <image src="/images/profile/diary.svg" class="icon-image" mode="aspectFit"></image>
+        </view>
+        <view class="menu-info">
+          <text class="menu-title">我的情绪</text>
+          <text class="menu-desc">查看情绪记录和分析</text>
+        </view>
+        <text class="menu-arrow">></text>
+      </view>
+      
+      <!-- 我的信件菜单项 -->
+      <view class="menu-item" bindtap="navigateToMyLetters">
+        <view class="menu-icon letter-icon">
+          <image src="/images/profile/letter.svg" class="icon-image" mode="aspectFit"></image>
+        </view>
+        <view class="menu-info">
+          <text class="menu-title">我的信件</text>
+          <text class="menu-desc">管理收发的信件</text>
+        </view>
+        <text class="menu-arrow">></text>
+      </view>
+      
+      <!-- 心理测试菜单项 -->
+      <view class="menu-item" bindtap="navigateToMyTests">
+        <view class="menu-icon test-icon">
+          <image src="/images/profile/test.svg" class="icon-image" mode="aspectFit"></image>
+        </view>
+        <view class="menu-info">
+          <text class="menu-title">我的测试</text>
+          <text class="menu-desc">查看测试结果和报告</text>
+        </view>
+        <text class="menu-arrow">></text>
+      </view>
+      
+      <!-- 我的帖子菜单项 -->
+      <view class="menu-item" bindtap="navigateToMyPosts">
+        <view class="menu-icon post-icon">
+          <image src="/images/profile/post.svg" class="icon-image" mode="aspectFit"></image>
+        </view>
+        <view class="menu-info">
+          <text class="menu-title">我的帖子</text>
+          <text class="menu-desc">管理发布的帖子内容</text>
+        </view>
+        <text class="menu-arrow">></text>
+      </view>
+    </view>
+  </view>
+
+  <!-- ============================================================================
+       系统设置功能区域
+       ============================================================================ -->
+  <view class="menu-section">
+    <view class="section-title">系统功能</view>
+    <view class="menu-list">
+      <!-- 设置菜单项 -->
+      <view class="menu-item" bindtap="navigateToSettings">
+        <view class="menu-icon settings-icon">
+          <image src="/images/profile/setting.svg" class="icon-image" mode="aspectFit"></image>
+        </view>
+        <view class="menu-info">
+          <text class="menu-title">设置</text>
+          <text class="menu-desc">个人设置和偏好配置</text>
+        </view>
+        <text class="menu-arrow">></text>
+      </view>
+      
+      <!-- 帮助与反馈菜单项 -->
+      <view class="menu-item" bindtap="navigateToHelp">
+        <view class="menu-icon help-icon">
+          <image src="/images/profile/info.svg" class="icon-image" mode="aspectFit"></image>
+        </view>
+        <view class="menu-info">
+          <text class="menu-title">帮助与反馈</text>
+          <text class="menu-desc">使用帮助和问题反馈</text>
+        </view>
+        <text class="menu-arrow">></text>
+      </view>
+      
+      <!-- 关于我们菜单项 -->
+      <view class="menu-item" bindtap="navigateToAbout">
+        <view class="menu-icon about-icon">
+          <image src="/images/profile/about.svg" class="icon-image" mode="aspectFit"></image>
+        </view>
+        <view class="menu-info">
+          <text class="menu-title">关于我们</text>
+          <text class="menu-desc">了解解忧百宝箱</text>
+        </view>
+        <text class="menu-arrow">></text>
+      </view>
+    </view>
+  </view>
+
+  <!-- ============================================================================
+       退出登录区域
+       ============================================================================ -->
+  <view class="logout-section">
+    <view class="logout-btn" bindtap="showLogoutConfirm">
+      退出登录
+    </view>
+  </view>
+ 
+  <!-- ============================================================================
+       通用组件引用区域
+       ============================================================================ -->
+  <toast id="toast" />
+  <loading wx:if="{{isLoading}}" />
+  <error id="error" />
+  <modal id="modal" />
+</view>

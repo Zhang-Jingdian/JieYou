@@ -1,0 +1,69 @@
+{
+  "pages": [
+    "pages/login/login",
+    "pages/index/index",
+    "pages/index/detail/detail",
+    "pages/search/search",
+    "pages/dairy/dairy",
+    "pages/dairy/month-select/month-select",
+    "pages/dairy/calendar/calendar",
+    "pages/dairy/calendar/detail/detail",
+    "pages/letter/letter",
+    "pages/letter/detail/detail",
+    "pages/test/test",
+    "pages/profile/profile"
+  ],
+  "window": {
+    "navigationBarTextStyle": "black",
+    "navigationBarTitleText": "解忧百宝箱",
+    "navigationBarBackgroundColor": "#ffffff"
+  },
+  "tabBar": {
+    "color": "#66727C",
+    "selectedColor": "#243447",
+    "backgroundColor": "#ffffff",
+    "borderStyle": "white",
+    "list": [
+      {
+        "pagePath": "pages/index/index",
+        "text": "首页",
+        "iconPath": "images/tab/index.png",
+        "selectedIconPath": "images/tab/index-active.png"
+      },
+      {
+        "pagePath": "pages/dairy/dairy",
+        "text": "日记",
+        "iconPath": "images/tab/dairy.png",
+        "selectedIconPath": "images/tab/dairy-active.png"
+      },
+      {
+        "pagePath": "pages/letter/letter",
+        "text": "书信",
+        "iconPath": "images/tab/letter.png",
+        "selectedIconPath": "images/tab/letter-active.png"
+      },
+      {
+        "pagePath": "pages/test/test",
+        "text": "测试",
+        "iconPath": "images/tab/test.png",
+        "selectedIconPath": "images/tab/test-active.png"
+      },
+      {
+        "pagePath": "pages/profile/profile",
+        "text": "个人",
+        "iconPath": "images/tab/profile.png",
+        "selectedIconPath": "images/tab/profile-active.png"
+      }
+    ]
+  },
+  "style": "v2",
+  "componentFramework": "glass-easel",
+  "sitemapLocation": "sitemap.json",
+  "lazyCodeLoading": "requiredComponents",
+  "usingComponents": {
+    "toast": "/components/toast/toast",
+    "loading": "/components/loading/loading",
+    "error": "/components/error/error",
+    "modal": "/components/modal/modal"
+  }
+}

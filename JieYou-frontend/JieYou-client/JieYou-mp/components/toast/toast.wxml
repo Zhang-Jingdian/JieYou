@@ -1,0 +1,17 @@
+<!--消息提示组件-->
+<view class="toast-container {{show ? 'show' : ''}} {{position}}" wx:if="{{show}}">
+  <view class="toast-content {{type}}">
+    <!-- 图标 -->
+    <view class="toast-icon" wx:if="{{showIcon}}">
+      <text class="icon-text">{{icon || (type === 'success' ? '✓' : type === 'error' ? '✕' : type === 'warning' ? '⚠' : 'ℹ')}}</text>
+    </view>
+    
+    <!-- 文本内容 -->
+    <view class="toast-text" wx:if="{{text}}">
+      {{text}}
+    </view>
+    
+    <!-- 自定义内容插槽 -->
+    <slot wx:if="{{!text}}"></slot>
+  </view>
+</view>

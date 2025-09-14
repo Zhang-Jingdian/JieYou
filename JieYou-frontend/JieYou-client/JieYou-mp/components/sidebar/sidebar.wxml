@@ -1,0 +1,49 @@
+<!-- 侧边栏组件 -->
+<view class="sidebar-overlay" wx:if="{{show}}" bindtap="closeSidebar">
+  <view class="sidebar" catchtap="preventClose">
+    <!-- 用户信息 -->
+    <view class="sidebar-header">
+      <image class="user-avatar" src="{{userInfo.avatar || '/images/default-avatar.svg'}}" mode="aspectFill"></image>
+      <view class="user-info">
+        <text class="user-name">{{userInfo.name || '未登录'}}</text>
+        <text class="user-desc">{{userInfo.desc || '点击登录'}}</text>
+      </view>
+    </view>
+    
+    <!-- 导航菜单 -->
+    <view class="sidebar-menu">
+      <view class="menu-item" bindtap="navigateToPage" data-page="emotion">
+        <text class="menu-icon">💭</text>
+        <text class="menu-text">情绪记录</text>
+      </view>
+      
+      <view class="menu-item" bindtap="navigateToPage" data-page="treasure">
+        <text class="menu-icon">💎</text>
+        <text class="menu-text">宝藏分享</text>
+      </view>
+      
+      <view class="menu-item" bindtap="navigateToPage" data-page="test">
+        <text class="menu-icon">📝</text>
+        <text class="menu-text">心理测试</text>
+      </view>
+      
+      <view class="menu-item" bindtap="navigateToPage" data-page="letter">
+        <text class="menu-icon">✉️</text>
+        <text class="menu-text">写信给自己</text>
+      </view>
+      
+      <view class="menu-item" bindtap="navigateToPage" data-page="profile">
+        <text class="menu-icon">👤</text>
+        <text class="menu-text">个人中心</text>
+      </view>
+    </view>
+    
+    <!-- 底部操作 -->
+    <view class="sidebar-footer">
+      <view class="menu-item" bindtap="showSettings">
+        <text class="menu-icon">⚙️</text>
+        <text class="menu-text">设置</text>
+      </view>
+    </view>
+  </view>
+</view>

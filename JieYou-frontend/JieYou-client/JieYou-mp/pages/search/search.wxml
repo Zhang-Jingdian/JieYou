@@ -1,0 +1,100 @@
+<!--搜索页面-->
+<view class="search-container">
+  <!-- 搜索头部 -->
+  <view class="search-header">
+    <view class="search-input-wrapper">
+      <input class="search-input" 
+             placeholder="搜索你感兴趣的内容" 
+             value="{{searchKeyword}}"
+             bindinput="onSearchInput"
+             bindconfirm="performSearch"
+             focus="{{true}}"
+             confirm-type="search" />
+      <view class="search-clear" wx:if="{{searchKeyword}}" bindtap="clearSearch">
+        <text class="clear-icon">×</text>
+      </view>
+    </view>
+  </view>
+
+  <!-- 搜索历史 -->
+  <view class="search-history" wx:if="{{!searchKeyword && searchHistory.length > 0}}">
+    <view class="history-header">
+      <text class="history-title">搜索历史</text>
+      <text class="history-clear" bindtap="clearHistory">清空</text>
+    </view>
+    <view class="history-list">
+      <view class="history-item" 
+            wx:for="{{searchHistory}}" 
+            wx:key="*this"
+            bindtap="selectHistory"
+            data-keyword="{{item}}">
+        <text class="history-icon">🕐</text>
+        <text class="history-text">{{item}}</text>
+        <text class="history-delete" 
+              bindtap="deleteHistory" 
+              data-keyword="{{item}}"
+              catchtap="true">×</text>
+      </view>
+    </view>
+  </view>
+
+
+
+  <!-- 搜索结果 -->
+  <view class="search-results" wx:if="{{searchKeyword && hasSearched}}">
+    <!-- 结果统计 -->
+    <view class="result-stats" wx:if="{{searchResults.length > 0}}">
+      <text class="stats-text">找到 {{searchResults.length}} 条相关内容</text>
+    </view>
+
+    <!-- 结果列表 -->
+    <view class="result-list" wx:if="{{searchResults.length > 0}}">
+      <view class="result-item" 
+            wx:for="{{searchResults}}" 
+            wx:key="id"
+            bindtap="viewPostDetail"
+            data-id="{{item.id}}">
+        <!-- 封面图片 -->
+        <view class="result-cover" wx:if="{{item.images && item.images.length > 0}}">
+          <image class="result-image" 
+                 src="{{item.images[0]}}" 
+                 mode="aspectFill"></image>
+        </view>
+        
+        <!-- 内容信息 -->
+        <view class="result-content">
+          <view class="result-title" wx:if="{{item.title}}">{{item.title}}</view>
+          <view class="result-desc">{{item.content}}</view>
+          
+          <!-- 标签 -->
+          <view class="result-tags" wx:if="{{item.tags && item.tags.length > 0}}">
+            <text class="result-tag" wx:for="{{item.tags}}" wx:key="*this">{{item}}</text>
+          </view>
+          
+          <!-- 用户信息 -->
+          <view class="result-user">
+            <image class="result-avatar" src="{{item.avatar || '/images/default-avatar.svg'}}" mode="aspectFill"></image>
+            <text class="result-username">{{item.author || '匿名用户'}}</text>
+            <text class="result-time">{{item.createTime}}</text>
+            <view class="result-stats">
+              <text class="result-stat">👍 {{item.likes || 0}}</text>
+            </view>
+          </view>
+        </view>
+      </view>
+    </view>
+
+    <!-- 空结果 -->
+    <view class="empty-result" wx:if="{{searchResults.length === 0 && !loading}}">
+      <image class="empty-icon" src="/images/empty-search.png"></image>
+      <view class="empty-text">没有找到相关内容</view>
+      <view class="empty-desc">试试其他关键词吧</view>
+    </view>
+  </view>
+
+  <!-- 加载状态 -->
+  <view class="loading-section" wx:if="{{loading}}">
+    <view class="loading-spinner"></view>
+    <text class="loading-text">搜索中...</text>
+  </view>
+</view>

@@ -1,0 +1,294 @@
+/* 书信详情页面样式 */
+.detail-container {
+  background-color: #f8f8f8;
+  min-height: 100vh;
+  padding-bottom: 120rpx;
+}
+
+/* 顶部导航 */
+.detail-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 20rpx 30rpx;
+  background-color: white;
+  box-shadow: 0 2rpx 10rpx rgba(0,0,0,0.05);
+}
+
+.back-btn {
+  width: 60rpx;
+  height: 60rpx;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.back-icon {
+  width: 40rpx;
+  height: 40rpx;
+}
+
+.detail-title {
+  font-size: 32rpx;
+  font-weight: bold;
+  color: #333;
+}
+
+.header-actions {
+  width: 60rpx;
+  height: 60rpx;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.action-btn {
+  width: 50rpx;
+  height: 50rpx;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.action-icon {
+  width: 40rpx;
+  height: 40rpx;
+}
+
+/* 书信信息 */
+.letter-info {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 30rpx;
+  background-color: white;
+  margin-top: 20rpx;
+}
+
+.letter-number {
+  font-size: 32rpx;
+  font-weight: bold;
+  color: #333;
+}
+
+.letter-status {
+  font-size: 24rpx;
+  padding: 6rpx 16rpx;
+  border-radius: 12rpx;
+  display: inline-block;
+}
+
+.status-draft {
+  background-color: #f0f0f0;
+  color: #666;
+}
+
+.status-sent {
+  background-color: #e3f2fd;
+  color: #1976d2;
+}
+
+.status-pending {
+  background-color: #fff3e0;
+  color: #f57c00;
+}
+
+.status-replied {
+  background-color: #e8f5e8;
+  color: #388e3c;
+}
+
+.letter-date {
+  font-size: 26rpx;
+  color: #999;
+}
+
+/* 书信内容区域 */
+.letter-section {
+  background-color: white;
+  margin: 20rpx 30rpx;
+  border-radius: 20rpx;
+  overflow: hidden;
+  box-shadow: 0 4rpx 20rpx rgba(0,0,0,0.08);
+}
+
+.section-header {
+  padding: 30rpx 30rpx 20rpx;
+  border-bottom: 1rpx solid #f0f0f0;
+}
+
+.sender-info {
+  display: flex;
+  align-items: center;
+}
+
+.sender-avatar {
+  width: 80rpx;
+  height: 80rpx;
+  border-radius: 50%;
+  margin-right: 20rpx;
+  overflow: hidden;
+}
+
+.consultant-avatar {
+  background-color: #e8f4f8;
+}
+
+.avatar-image {
+  width: 100%;
+  height: 100%;
+}
+
+.sender-details {
+  flex: 1;
+}
+
+.sender-name {
+  display: block;
+  font-size: 30rpx;
+  font-weight: bold;
+  color: #333;
+  margin-bottom: 8rpx;
+}
+
+.send-time {
+  font-size: 24rpx;
+  color: #999;
+}
+
+/* 书信内容 */
+.letter-content {
+  padding: 30rpx;
+}
+
+.user-letter .letter-content {
+  background-color: #f9f6f0;
+}
+
+.consultant-content {
+  background-color: #f0f8ff;
+}
+
+.greeting {
+  font-size: 28rpx;
+  color: #333;
+  margin-bottom: 20rpx;
+  font-weight: 500;
+}
+
+.content-text {
+  font-size: 28rpx;
+  line-height: 1.8;
+  color: #333;
+  display: block;
+  margin-bottom: 40rpx;
+  white-space: pre-wrap;
+}
+
+.signature {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding-top: 20rpx;
+  border-top: 1rpx solid rgba(0,0,0,0.1);
+}
+
+.signature-text {
+  font-size: 26rpx;
+  color: #666;
+}
+
+.signature-date {
+  font-size: 24rpx;
+  color: #999;
+}
+
+/* 等待回复状态 */
+.waiting-reply {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: 80rpx 30rpx;
+  background-color: white;
+  margin: 20rpx 30rpx;
+  border-radius: 20rpx;
+  box-shadow: 0 4rpx 20rpx rgba(0,0,0,0.08);
+}
+
+.waiting-icon {
+  width: 120rpx;
+  height: 120rpx;
+  margin-bottom: 30rpx;
+  opacity: 0.6;
+}
+
+.waiting-image {
+  width: 100%;
+  height: 100%;
+}
+
+.waiting-text {
+  font-size: 30rpx;
+  color: #333;
+  margin-bottom: 15rpx;
+  text-align: center;
+}
+
+.waiting-tip {
+  font-size: 26rpx;
+  color: #999;
+  text-align: center;
+}
+
+/* 底部操作按钮 */
+.bottom-actions {
+  position: fixed;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  display: flex;
+  gap: 20rpx;
+  padding: 20rpx 30rpx;
+  background-color: white;
+  box-shadow: 0 -2rpx 10rpx rgba(0,0,0,0.1);
+}
+
+.action-button {
+  flex: 1;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 25rpx;
+  border-radius: 50rpx;
+  font-size: 28rpx;
+  border: none;
+}
+
+.action-button.primary {
+  background-color: #d4a574;
+  color: white;
+  box-shadow: 0 4rpx 15rpx rgba(212, 165, 116, 0.3);
+}
+
+.action-button.secondary {
+  background-color: #f5f5f5;
+  color: #666;
+  border: 1rpx solid #e0e0e0;
+}
+
+.button-icon {
+  width: 32rpx;
+  height: 32rpx;
+  margin-right: 10rpx;
+}
+
+/* 响应式调整 */
+@media (max-width: 750rpx) {
+  .letter-section {
+    margin: 20rpx 20rpx;
+  }
+  
+  .bottom-actions {
+    padding: 20rpx;
+  }
+}

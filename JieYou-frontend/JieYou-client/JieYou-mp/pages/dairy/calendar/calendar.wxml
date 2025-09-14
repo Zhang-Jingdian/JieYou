@@ -1,0 +1,186 @@
+<!--
+============================================================================
+日历页面模板文件
+解忧百宝箱小程序 - 日记日历界面模板
+
+功能模块：
+1. 顶部导航栏（年月显示、新建按钮）
+2. 日历网格视图（周标题、日期网格、日记标记）
+3. 日记列表区域（筛选显示、日记条目、空状态）
+4. 日记编辑弹窗（表单输入、心情选择、操作按钮）
+
+@author Zhang Jingdian
+@date 2025-09-13
+@version 1.0.0
+============================================================================
+-->
+<view class="calendar-container">
+  <!-- ========================================================================
+       1. 顶部导航栏 - 显示当前年月和新建日记按钮
+       ======================================================================== -->
+  <view class="top-nav">
+    <!-- 年月显示区域 -->
+    <view class="nav-center">
+      <text class="current-year">{{currentYear}}年</text>
+      <text class="current-month">{{currentMonth}}月</text>
+    </view>
+    <!-- 操作按钮区域 -->
+    <view class="nav-right">
+      <text class="add-btn" bindtap="goToEditor">+</text>
+    </view>
+  </view>
+
+  <!-- ========================================================================
+       2. 日历网格视图 - 月历显示和日期选择
+       ======================================================================== -->
+  <view class="calendar-section">
+    <!-- 周标题行 -->
+    <view class="calendar-header">
+      <text class="weekday" wx:for="{{weekdays}}" wx:key="*this">{{item}}</text>
+    </view>
+    <!-- 日历网格主体 -->
+    <view class="calendar-body">
+      <!-- 日历行 - 循环渲染每周 -->
+      <view class="calendar-row" wx:for="{{calendarWeeks}}" wx:key="index">
+        <!-- 日期单元格 - 支持多状态样式和点击选择 -->
+        <view class="calendar-day {{day.isCurrentMonth ? 'current-month' : 'other-month'}} {{day.isToday ? 'today' : ''}} {{day.hasDiary ? 'has-diary' : ''}} {{day.isSelected ? 'selected' : ''}}" 
+              wx:for="{{item}}" wx:for-item="day" wx:key="date" 
+              bindtap="selectDate" data-date="{{day.date}}">
+          <text class="day-number">{{day.day}}</text>
+          <!-- 日记标记点 -->
+          <view class="diary-indicator" wx:if="{{day.hasDiary}}"></view>
+        </view>
+      </view>
+    </view>
+  </view>
+
+  <!-- ========================================================================
+       3. 日记列表区域 - 显示筛选后的日记条目
+       ======================================================================== -->
+  <view class="diary-list-section">
+    <view class="section-header">
+      <text class="section-title">{{selectedDate ? selectedDateText : '本月日记'}}</text>
+      <text class="diary-count">{{filteredDiaries.length}}篇</text>
+    </view>
+    
+    <!-- 日记条目 -->
+    <view class="diary-list">
+      <view class="diary-item-container" wx:for="{{filteredDiaries}}" wx:key="id">
+        <!-- 滑动区域 -->
+        <view class="swipe-container">
+          <!-- 删除按钮背景 -->
+          <view class="delete-bg">
+            <view class="delete-btn" bindtap="confirmDelete" data-id="{{item.id}}" data-index="{{index}}">
+              <text class="delete-text">删除</text>
+            </view>
+          </view>
+          <!-- 可滑动的日记卡片 -->
+          <view class="diary-card" 
+                style="transform: translateX({{item.translateX || 0}}px); transition: {{item.transition || 'none'}};"
+                bindtouchstart="onTouchStart" 
+                bindtouchmove="onTouchMove" 
+                bindtouchend="onTouchEnd"
+                bindtap="onCardTap"
+                data-id="{{item.id}}" 
+                data-index="{{index}}">
+            <view class="diary-item">
+              <view class="mood-indicator {{item.moodClass}}"></view>
+              <view class="diary-content">
+                <view class="diary-header">
+                  <text class="diary-title">{{item.title || '无标题'}}</text>
+                  <view class="time-mood-group">
+                    <text class="diary-time {{item.moodClass}}">{{item.time}}</text>
+                    <text class="mood-emoji">{{item.moodEmoji}}</text>
+                  </view>
+                </view>
+                <view class="diary-content-preview">
+                  <text class="content-text">{{item.content}}</text>
+                </view>
+              </view>
+            </view>
+          </view>
+        </view>
+      </view>
+    </view>
+    
+    <!-- 空状态 -->
+    <view class="empty-state" wx:if="{{filteredDiaries.length === 0}}">
+      <text class="empty-text">{{selectedDate ? '这一天还没有日记' : '本月还没有日记'}}</text>
+      <text class="empty-hint">点击右上角 + 开始记录</text>
+    </view>
+  </view>
+</view>
+
+<!-- 日记编辑弹窗 -->
+<view class="editor-modal" wx:if="{{showEditor}}">
+  <!-- 4. 日记编辑弹窗 - 新建和编辑日记的表单界面 -->
+  <view class="editor-container">
+    <!-- 编辑器头部 - 标题和关闭按钮 -->
+    <view class="editor-header">
+      <text class="editor-title">{{isEditing ? '编辑日记' : '新建日记'}}</text>
+      <text class="close-btn" bindtap="closeEditor">×</text>
+    </view>
+    
+    <!-- 编辑器内容区域 - 包含所有表单字段 -->
+    <view class="editor-content">
+      <!-- 时间显示区域 -->
+      <view class="form-group">
+        <text class="form-label">时间</text>
+        <view class="time-display">
+          <text class="time-text">{{currentDiary.date}}</text>
+        </view>
+      </view>
+      
+      <!-- 标题输入区域 -->
+      <view class="form-group">
+        <view class="form-label-row">
+          <text class="form-label">标题</text>
+          <text class="char-count {{titleCharClass}}">{{titleLength}}/100</text>
+        </view>
+        <input class="form-input" placeholder="给这篇日记起个标题..." value="{{currentDiary.title}}" bindinput="onTitleInput" maxlength="100" />
+      </view>
+      
+      <!-- 心情选择区域 -->
+      <view class="form-group">
+        <text class="form-label">今天心情</text>
+        <!-- 心情滑动条选择器 -->
+        <view class="mood-slider-container">
+          <view class="mood-display">
+            <text class="mood-emoji-large">{{moodOptions[currentDiary.mood - 1].emoji}}</text>
+            <text class="mood-label-large">{{moodOptions[currentDiary.mood - 1].label}}</text>
+          </view>
+          <slider class="mood-slider" 
+                  min="1" 
+                  max="10" 
+                  value="{{currentDiary.mood || 5}}" 
+                  bindchange="onMoodSliderChange"
+                  bindchanging="onMoodSliderChanging"
+                  activeColor="var(--accent)"
+                  backgroundColor="var(--bg-secondary)"
+                  block-color="var(--accent)"
+                  block-size="24"
+                  show-value="false" />
+          <view class="mood-scale">
+            <text class="scale-label">😢</text>
+            <text class="scale-label">🥳</text>
+          </view>
+        </view>
+      </view>
+      
+      <!-- 内容输入区域 -->
+      <view class="form-group">
+        <view class="form-label-row">
+          <text class="form-label">内容</text>
+          <text class="char-count {{contentCharClass}}">{{contentLength}}/2000</text>
+        </view>
+        <textarea class="form-textarea" placeholder="记录今天发生的事情和感受..." value="{{currentDiary.content}}" bindinput="onContentInput" maxlength="2000"></textarea>
+      </view>
+    </view>
+    
+    <!-- 编辑器底部操作区域 - 取消和保存按钮 -->
+    <view class="editor-footer">
+      <button class="editor-btn cancel" bindtap="closeEditor">取消</button>
+      <button class="editor-btn save {{canSave ? '' : 'disabled'}}" bindtap="saveDiary">保存</button>
+    </view>
+  </view>
+</view>

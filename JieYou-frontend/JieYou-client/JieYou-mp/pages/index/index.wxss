@@ -1,0 +1,358 @@
+/**
+ * ============================================================================
+ * 首页样式文件
+ * 解忧百宝箱小程序 - 宝藏分享页面样式定义
+ * 
+ * 模块划分：
+ * 1. 页面容器和基础布局样式
+ * 2. 顶部导航栏样式（标签页、功能按钮）
+ * 3. 双列瀑布流布局样式
+ * 4. 帖子卡片样式（封面、内容、用户信息）
+ * 5. 交互效果和动画样式
+ * 6. 加载状态样式
+ * 
+ * @author Zhang Jingdian
+ * @date 2025-09-13
+ * @version 1.0.0
+ * ============================================================================
+ */
+
+/* 引入统一的样式变量和基础样式 */
+@import '/styles/base.wxss';
+@import '/styles/variables.wxss';
+
+/* ============================================================================
+   1. 页面容器和基础布局样式
+   ============================================================================ */
+.index-container {
+  min-height: 100vh;
+  background: var(--bg);
+  padding: 100rpx 0 40rpx;
+  position: relative;
+}
+
+/* ============================================================================
+   2. 顶部导航栏样式
+   包含固定定位的头部、标签页切换、功能按钮等
+   ============================================================================ */
+.header {
+  background: var(--bg-primary);
+  padding: 20rpx;
+}
+
+.header-top {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  z-index: 100;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 20rpx;
+  background: var(--navbar-bg);
+}
+
+/* 头部功能按钮组样式 */
+.header-buttons {
+  display: flex;
+  align-items: center;
+}
+
+.header-btn {
+  width: 80rpx;
+  height: 60rpx;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: transparent;
+  border-radius: 50%;
+  transition: all 0.3s ease;
+}
+
+.search-btn {
+  background: transparent;
+  border-radius: 0;
+}
+
+.search-btn .btn-icon {
+  color: var(--search-btn-color);
+}
+
+
+.btn-icon {
+  width: 40rpx;
+  height: 40rpx;
+}
+
+.add-btn {
+  background: transparent;
+  border-radius: 0;
+}
+
+.add-icon {
+  font-size: 32rpx;
+  color: var(--add-btn-text);
+  font-weight: bold;
+}
+
+/* 标签页切换样式 */
+.tabs {
+  display: flex;
+  align-items: center;
+}
+
+.tab-item {
+  padding: 16rpx 0rpx;
+  margin: 0 20rpx;
+  position: relative;
+  transition: all 0.3s ease;
+}
+
+.tab-item.active::after {
+  content: '';
+  position: absolute;
+  bottom: 10rpx;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 60rpx;
+  height: 4rpx;
+  background: var(--navbar-underline);
+  border-radius: 2rpx;
+}
+
+.tab-text {
+  font-size: 28rpx;
+  color: var(--navbar-text-inactive);
+  transition: all 0.3s ease;
+}
+
+.tab-item.active .tab-text {
+  color: var(--navbar-text-active);
+  font-weight: bold;
+}
+
+/* 帖子统计和交互图标样式 */
+.stat-item {
+  display: flex;
+  align-items: center;
+  margin-right: 20rpx;
+  transition: all 0.3s ease;
+}
+
+.stat-item:active {
+  transform: scale(0.95);
+}
+
+.stat-icon {
+  width: 32rpx;
+  height: 32rpx;
+}
+
+.stat-text {
+  font-size: 24rpx;
+  color: var(--text-secondary);
+}
+
+
+
+
+.footer-text {
+  font-size: 28rpx;
+  font-weight: bold;
+  color: var(--text);
+}
+
+.footer-desc {
+  font-size: 22rpx;
+  color: var(--text-secondary);
+}
+
+
+
+
+
+/* ============================================================================
+   3. 双列瀑布流布局样式
+   实现左右两列自适应高度的瀑布流效果
+   ============================================================================ */
+.waterfall-container {
+  display: flex;
+  padding: 0 10rpx;
+  gap: 10rpx;
+}
+
+.waterfall-column {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+}
+
+.index-card {
+  background: #fff;
+  border-radius: 16rpx;
+  margin-bottom: 20rpx;
+  box-shadow: 0 4rpx 8rpx rgba(0, 0, 0, 0.08);
+  overflow: hidden;
+}
+
+/* ============================================================================
+   4. 帖子卡片样式
+   包含封面图片、内容区域、用户信息等组件样式
+   ============================================================================ */
+/* 卡片封面图片样式 */
+.card-cover {
+  position: relative;
+  width: 100%;
+}
+
+.cover-image {
+  width: 100%;
+  height: auto;
+  min-height: 300rpx;
+  max-height: 600rpx;
+}
+
+/* 卡片内容区域样式 */
+.card-content {
+  padding: 24rpx;
+}
+
+.card-title {
+  font-size: 28rpx;
+  font-weight: 600;
+  color: var(--text);          /* #243447 主文本色 */
+  margin-bottom: 12rpx;
+  line-height: 1.4;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+  max-width: 100%;
+}
+
+/* 卡片用户信息和统计区域样式 */
+.card-user {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.card-user .user-avatar {
+  width: 40rpx;
+  height: 40rpx;
+  border-radius: 50%;
+  margin-right: 12rpx;
+}
+
+.card-user .username {
+  flex: 1;
+  font-size: 22rpx;
+  color: var(--text-secondary);  /* #66727C 次要文本色 */
+  font-weight: 500;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  max-width: 150rpx;
+  flex-shrink: 0;
+}
+
+.card-stats {
+  display: flex;
+  align-items: center;
+}
+
+.card-stats .stat-item {
+  font-size: 20rpx;
+  display: flex;
+  align-items: center;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  padding: 8rpx;
+  border-radius: 12rpx;
+}
+
+
+
+.card-stats .stat-icon {
+  width: 32rpx;
+  height: 32rpx;
+  margin-right: 8rpx;
+  transition: all 0.3s ease;
+}
+
+/* ============================================================================
+   5. 交互效果和动画样式
+   包含点赞动画、按钮交互效果等
+   ============================================================================ */
+/* 点赞动画效果 */
+@keyframes likeAnimation {
+  0% {
+    transform: scale(1);
+  }
+  50% {
+    transform: scale(1.2);
+  }
+  100% {
+    transform: scale(1);
+  }
+}
+
+.card-stats .stat-item.liked .stat-icon {
+  animation: likeAnimation 0.6s ease;
+}
+
+.card-stats .stat-text {
+  font-size: 20rpx;
+  color: var(--text-secondary);  /* #66727C 次要文本色 */
+}
+
+/* 点赞按钮状态样式 */
+.card-stats .stat-item {
+  color: var(--text-secondary);  /* 未选中状态 */
+}
+
+.card-stats .stat-item.liked {
+  color: #FF4757;          /* 使用温暖的红色，更符合点赞的情感表达 */
+}
+
+.card-stats .stat-item.liked .stat-text {
+  color: #FF4757;          /* 选中时数字也使用温暖红色 */
+}
+
+/* ============================================================================
+   6. 加载状态样式
+   数据加载时的动画和提示文字样式
+   ============================================================================ */
+.loading-section {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 40rpx 0;
+  margin-top: 20rpx;
+}
+
+.loading-spinner {
+  width: 40rpx;
+  height: 40rpx;
+  border: 3rpx solid var(--border-light);
+  border-top: 3rpx solid var(--primary);
+  border-radius: 50%;
+  animation: spin 1s linear infinite;
+  margin-bottom: 20rpx;
+}
+
+.loading-text {
+  font-size: 24rpx;
+  color: var(--text-secondary);
+  text-align: center;
+}
+
+/* 加载动画 */
+@keyframes spin {
+  0% { transform: rotate(0deg); }
+  100% { transform: rotate(360deg); }
+}
+

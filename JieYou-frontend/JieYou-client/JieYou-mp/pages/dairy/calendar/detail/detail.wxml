@@ -1,0 +1,69 @@
+<!--
+============================================================================
+日记详情页面模板文件
+解忧百宝箱小程序 - 日记详情查看界面
+
+功能模块：
+1. 顶部导航栏（返回按钮、操作菜单）
+2. 日记头部信息（标题、时间、心情）
+3. 日记内容展示区域
+4. 底部操作按钮（编辑、删除）
+
+@author Zhang Jingdian
+@date 2025-09-13
+@version 1.0.0
+============================================================================
+-->
+<view class="detail-container">
+  <!-- 加载状态 -->
+  <view class="loading-container" wx:if="{{loading}}">
+    <view class="loading-spinner"></view>
+    <text class="loading-text">加载中...</text>
+  </view>
+  
+  <!-- 日记详情内容 -->
+  <view class="detail-content" wx:if="{{!loading && diary}}">
+    
+    <!-- 日记信息卡片 -->
+    <view class="diary-card">
+      <!-- 日记标题 -->
+      <view class="diary-title-section">
+        <text class="diary-title">{{diary.title || '无标题'}}</text>
+      </view>
+      
+      <!-- 日记元信息 -->
+      <view class="diary-meta">
+        <view class="meta-item">
+          <text class="meta-label">创建时间</text>
+          <text class="meta-value">{{diary.createdTime}}</text>
+        </view>
+        <view class="meta-item" wx:if="{{diary.isEdited}}">
+          <text class="meta-label">修改时间</text>
+          <text class="meta-value">{{diary.updatedTime}}</text>
+        </view>
+        <view class="meta-item">
+          <text class="meta-label">当时心情</text>
+          <view class="mood-display">
+            <text class="mood-emoji">{{diary.moodEmoji}}</text>
+            <text class="mood-text">{{diary.moodText}}</text>
+          </view>
+        </view>
+      </view>
+      
+      <!-- 日记内容 -->
+      <view class="diary-content-section">
+        <text class="content-label">内容</text>
+        <view class="diary-content" wx:if="{{!isEditing}}" bindtap="startEditing">
+          <text class="content-text">{{diary.content}}</text>
+        </view>
+        <textarea class="content-textarea" wx:if="{{isEditing}}" value="{{editContent}}" bindinput="onContentInput" placeholder="请输入日记内容..." auto-height maxlength="-1"></textarea>
+      </view>
+    </view>
+  </view>
+  
+  <!-- 错误状态 -->
+  <view class="error-container" wx:if="{{!loading && !diary}}">
+    <text class="error-text">日记不存在或已被删除</text>
+    <button class="error-btn" bindtap="goBack">返回</button>
+  </view>
+</view>

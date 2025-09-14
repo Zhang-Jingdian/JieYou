@@ -1,0 +1,92 @@
+<!-- 
+============================================================================
+登录页面模板
+解忧百宝箱小程序 - 用户登录界面
+
+功能模块：
+1. 微信授权登录按钮
+2. 隐私政策和服务条款弹窗
+3. 加载状态提示
+
+@author Zhang Jingdian
+@date 2025-09-12
+@version 1.0.0
+============================================================================
+-->
+<view class="login-container">
+
+  <!-- ============================================================================
+       主要内容区域
+       ============================================================================ -->
+  <view class="login-content">
+    <!-- Logo和标题展示区域 -->
+    <view class="header">
+      <view class="title">解忧百宝箱</view>
+      <view class="subtitle">让心灵找到温暖的港湾</view>
+    </view>
+
+    <!-- 登录说明信息区域 -->
+    <view class="login-info">
+      <view class="info-item">
+        <image class="info-icon" src="/images/login/info-icon1.svg" mode="aspectFit"></image>
+        <text class="info-text">准备好开启心灵探索之旅了吗？</text>
+      </view>
+      <view class="info-item">
+        <text class="info-icon">🗝️</text>
+        <text class="info-text">用微信解锁你的专属治愈空间</text>
+      </view>
+      <view class="info-item">
+        <text class="info-icon">✨</text>
+        <text class="info-text">让我们一起发现内心的宝藏</text>
+      </view>
+    </view>
+
+    <!-- 登录操作按钮区域 -->
+    <view class="login-actions">
+      <button 
+        class="login-btn" 
+        open-type="getUserInfo" 
+        bindgetuserinfo="onGetUserInfo"
+        hover-class="login-btn-hover"
+      >
+        <text class="btn-text">开始我的治愈之旅</text>
+      </button>
+      
+      <view class="privacy-tip">
+        <text>登录即表示您同意我们的</text>
+        <text class="link" bindtap="showPrivacy">隐私政策</text>
+        <text>和</text>
+        <text class="link" bindtap="showTerms">服务条款</text>
+      </view>
+    </view>
+  </view>
+
+  <!-- ============================================================================
+       底部装饰区域
+       ============================================================================ -->
+  <view class="footer">
+    <text class="footer-text">你的心灵港湾正在等待你的到来</text>
+  </view>
+</view>
+
+<!-- ============================================================================
+     弹窗组件区域
+     ============================================================================ -->
+
+<!-- 隐私政策弹窗 -->
+<modal 
+  wx:if="{{showPrivacyModal}}"
+  title="隐私政策"
+  content="我们承诺保护您的隐私安全，仅在必要时收集和使用您的信息。"
+  bindconfirm="hidePrivacy"
+  bindcancel="hidePrivacy"
+/>
+
+<!-- 服务条款弹窗 -->
+<modal 
+  wx:if="{{showTermsModal}}"
+  title="服务条款"
+  content="请遵守平台使用规范，共同维护良好的社区环境。"
+  bindconfirm="hideTerms"
+  bindcancel="hideTerms"
+/>

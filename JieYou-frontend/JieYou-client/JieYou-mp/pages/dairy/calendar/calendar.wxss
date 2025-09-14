@@ -1,0 +1,801 @@
+/**
+ * ============================================================================
+ * 日记日历页面样式文件 - 汝青·雅调主题
+ * 解忧百宝箱小程序 - 日记日历页面UI样式定义
+ * 
+ * 样式模块划分：
+ * 1. 页面容器和基础布局样式
+ * 2. 顶部导航栏样式（年月切换、操作按钮）
+ * 3. 日历视图样式（网格布局、日期状态、交互效果）
+ * 4. 日记列表样式（卡片设计、内容展示、操作按钮）
+ * 5. 空状态样式（无数据时的友好提示）
+ * 6. 编辑弹窗样式（模态框、表单组件、心情选择器）
+ * 7. 动画效果定义（淡入、滑动、缩放等过渡动画）
+ * 8. 响应式适配（小屏幕和大屏幕的样式调整）
+ * 
+ * 设计特色：
+ * - 汝青·雅调配色方案，温润天青为主色调
+ * - 现代化卡片式设计语言
+ * - 柔和的渐变背景和阴影效果
+ * - 丰富的交互反馈和状态变化
+ * - 完整的响应式布局支持
+ * - 符合WCAG 2.1 AA标准的颜色对比
+ * - 流畅的动画过渡效果
+ * 
+ * @author Zhang Jingdian
+ * @date 2025-09-13
+ * @version 2.0.0 - 汝青·雅调主题版本
+ * ============================================================================
+ */
+
+/* 引入统一的样式变量和基础样式 */
+@import '/styles/base.wxss';
+@import '/styles/variables.wxss';
+
+/* ============================================================================
+   1. 页面容器和基础布局样式
+   ============================================================================ */
+.calendar-container {
+  min-height: 100vh;
+  background: var(--bg);
+  display: flex;
+  flex-direction: column;
+}
+
+/* ============================================================================
+   2. 顶部导航栏样式
+   ============================================================================ */
+.top-nav {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: var(--spacing-lg) var(--spacing-lg);
+  background: var(--bg-primary);
+  position: sticky;
+  top: 0;
+  z-index: var(--z-index-sticky);
+}
+
+.nav-center {
+  display: flex;
+  align-items: center;
+  gap: var(--spacing-sm);
+}
+
+.current-year {
+  font-size: var(--font-size-xl);
+  font-weight: var(--font-weight-semibold);
+  color: var(--text);
+}
+
+.current-month {
+  font-size: var(--font-size-xl);
+  font-weight: var(--font-weight-semibold);
+  color: var(--primary);
+}
+
+.nav-right {
+  display: flex;
+  align-items: center;
+}
+
+.add-btn {
+  width: 80rpx;
+  height: 80rpx;
+  background: var(--accent);
+  color: var(--text);
+  border-radius: var(--border-radius-round);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: var(--font-size-xxl);
+  font-weight: var(--font-weight-bold);
+  box-shadow: var(--shadow-sm);
+  transition: all var(--transition-normal) var(--ease-in-out);
+  min-height: 44px;
+}
+
+.add-btn.active {
+  transform: translateY(-2rpx);
+  background: var(--accent-dark);
+  box-shadow: var(--shadow-md);
+}
+
+/* ============================================================================
+   3. 日历视图样式
+   ============================================================================ */
+.calendar-section {
+  background: var(--bg-primary);
+  margin: var(--spacing-lg);
+  border-radius: var(--border-radius-xl);
+  box-shadow: var(--shadow-lg);
+  overflow: hidden;
+}
+
+.calendar-header {
+  display: grid;
+  grid-template-columns: repeat(7, 1fr);
+
+  box-shadow: var(--shadow-xs);
+}
+
+.weekday {
+  padding: var(--spacing-md);
+  text-align: center;
+  font-size: var(--font-size-sm);
+  font-weight: var(--font-weight-medium);
+  color: var(--text-secondary);
+}
+
+.calendar-body {
+  background: var(--bg-primary);
+  padding: var(--spacing-sm);
+}
+
+.calendar-row {
+  display: grid;
+  grid-template-columns: repeat(7, 1fr);
+  gap: var(--spacing-xs);
+  margin-bottom: var(--spacing-xs);
+}
+
+.calendar-row:last-child {
+  margin-bottom: 0;
+}
+
+.calendar-day {
+  position: relative;
+  aspect-ratio: 1;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: var(--border-radius-lg);
+  transition: all var(--transition-normal) var(--ease-in-out);
+  cursor: pointer;
+  background: var(--bg);
+
+  min-height: 44px;
+}
+
+
+
+.calendar-day.other-month {
+  background: var(--bg-secondary);
+}
+
+.calendar-day.other-month .day-number {
+  color: var(--text-muted);
+}
+
+.calendar-day.current-month .day-number {
+  color: var(--text);
+}
+
+.calendar-day.today {
+  background: linear-gradient(135deg, var(--primary), var(--primary-dark));
+  transform: scale(1.05);
+  box-shadow: var(--shadow-md);
+
+}
+
+.calendar-day.today .day-number {
+  color: var(--white);
+  font-weight: var(--font-weight-bold);
+}
+
+.calendar-day.selected {
+  background: var(--primary);
+}
+
+.calendar-day.selected .day-number {
+  color: var(--white);
+  font-weight: var(--font-weight-semibold);
+}
+
+.calendar-day.has-diary {
+  background: linear-gradient(135deg, var(--accent-5), var(--accent-10));
+
+  box-shadow: var(--shadow-xs);
+}
+
+.calendar-day.has-diary .day-number {
+  color: var(--accent-dark);
+  font-weight: var(--font-weight-medium);
+}
+
+.day-number {
+  font-size: var(--font-size-md);
+  font-weight: var(--font-weight-normal);
+  transition: all var(--transition-fast) var(--ease-in-out);
+}
+
+.diary-indicator {
+  position: absolute;
+  bottom: 8rpx;
+  right: 8rpx;
+  width: 12rpx;
+  height: 12rpx;
+  background: var(--accent);
+  border-radius: var(--border-radius-round);
+  box-shadow: 0 0 0 2rpx var(--bg-primary);
+}
+
+/* ============================================================================
+   4. 日记列表样式
+   ============================================================================ */
+.diary-list-section {
+  flex: 1;
+  padding: var(--spacing-lg);
+}
+
+.section-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: var(--spacing-lg);
+  position: relative;
+  z-index: 2;
+}
+
+.section-title {
+  font-size: var(--font-size-lg);
+  font-weight: var(--font-weight-semibold);
+  color: var(--text);
+}
+
+.diary-count {
+  font-size: var(--font-size-sm);
+  color: var(--text-secondary);
+  padding: var(--spacing-xs) var(--spacing-sm);
+  border-radius: var(--border-radius-pill);
+}
+
+
+
+.diary-item {
+  background: var(--bg-primary);
+  border-radius: var(--border-radius-lg);
+  overflow: hidden;
+  transition: all var(--transition-normal) var(--ease-in-out);
+  position: relative;
+  display: flex;
+  margin-bottom: var(--spacing-xl);
+}
+
+.mood-indicator {
+  width: 6rpx;
+  background: var(--primary);
+  flex-shrink: 0;
+}
+
+.mood-indicator.mood-sad {
+  background: linear-gradient(to bottom, var(--complement), var(--accent-dark));
+}
+
+.mood-indicator.mood-neutral {
+  background: linear-gradient(to bottom, var(--neutral), var(--gray-600));
+}
+
+.mood-indicator.mood-happy {
+  background: linear-gradient(to bottom, var(--primary), var(--primary-dark));
+}
+
+.mood-indicator.mood-excited {
+  background: linear-gradient(to bottom, var(--accent), var(--accent-dark));
+}
+
+.diary-item.active {
+  transform: translateY(-4rpx);
+  box-shadow: 0 8rpx 25rpx rgba(164, 198, 195, 0.25), 0 3rpx 10rpx rgba(164, 198, 195, 0.15);
+  background: linear-gradient(135deg, var(--secondary) 0%, var(--primary-light) 100%);
+}
+
+.diary-content {
+  padding: var(--spacing-lg);
+  flex: 1;
+}
+
+.diary-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  margin-bottom: var(--spacing-md);
+  min-height: 60rpx;
+  flex-shrink: 0;
+}
+
+.time-mood-group {
+  display: flex;
+  align-items: center;
+  gap: var(--spacing-sm);
+  flex-shrink: 0;
+  white-space: nowrap;
+}
+
+.diary-content-preview {
+  margin-top: var(--spacing-sm);
+}
+
+.content-text {
+  font-size: var(--font-size-sm);
+  color: var(--text-secondary);
+  line-height: 1.4;
+  display: -webkit-box;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 1;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: normal;
+  word-break: break-all;
+  max-width: 100%;
+}
+
+.diary-title {
+  font-size: var(--font-size-lg);
+  font-weight: var(--font-weight-bold);
+  color: var(--text);
+  line-height: 1.3;
+  flex: 1;
+  margin-right: var(--spacing-sm);
+  word-break: break-word;
+  display: -webkit-box;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 1;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.diary-time {
+  font-size: var(--font-size-xs);
+  color: var(--text);
+  background: var(--primary);
+  padding: var(--spacing-xs) var(--spacing-sm);
+  border-radius: var(--border-radius-sm);
+  font-weight: var(--font-weight-medium);
+}
+
+.diary-time.mood-sad {
+  background: var(--complement);
+}
+
+.diary-time.mood-neutral {
+  background: var(--neutral);
+}
+
+.diary-time.mood-happy {
+  background: var(--primary);
+}
+
+.diary-time.mood-excited {
+  background: var(--accent);
+}
+
+.diary-preview {
+  font-size: var(--font-size-sm);
+  color: var(--text-secondary);
+  line-height: var(--line-height-relaxed);
+  margin-bottom: var(--spacing-md);
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+
+.mood-emoji {
+  font-size: var(--font-size-lg);
+  line-height: 1;
+}
+
+/* ============================================================================
+   5. 空状态样式
+   ============================================================================ */
+.empty-state {
+  text-align: center;
+  padding: var(--spacing-xxl);
+}
+
+.empty-text {
+  font-size: var(--font-size-md);
+  color: var(--text-secondary);
+  margin-bottom: var(--spacing-sm);
+  display: block;
+}
+
+.empty-hint {
+  font-size: var(--font-size-sm);
+  color: var(--text-muted);
+  display: block;
+}
+
+/* ============================================================================
+   6. 编辑弹窗样式
+   ============================================================================ */
+.editor-modal {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: var(--z-index-modal);
+  padding: var(--spacing-lg);
+}
+
+.editor-container {
+  background: var(--bg-primary);
+  border-radius: var(--border-radius-xl);
+  box-shadow: var(--shadow-xl);
+  width: 100%;
+  max-width: 600rpx;
+  max-height: 80vh;
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+}
+
+.editor-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: var(--spacing-lg);
+
+}
+
+.editor-title {
+  font-size: var(--font-size-lg);
+  font-weight: var(--font-weight-semibold);
+  color: var(--text);
+}
+
+.close-btn {
+  width: 60rpx;
+  height: 60rpx;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: var(--font-size-xl);
+  color: var(--text-secondary);
+  border-radius: var(--border-radius-round);
+  transition: all var(--transition-fast) var(--ease-in-out);
+}
+
+.close-btn.active {
+  background: var(--bg-secondary);
+  color: var(--text);
+}
+
+.editor-content {
+  flex: 1;
+  padding: var(--spacing-lg);
+  overflow-y: auto;
+}
+
+.form-group {
+  margin-bottom: var(--spacing-lg);
+}
+
+.form-label {
+  display: block;
+  font-size: var(--font-size-sm);
+  font-weight: var(--font-weight-medium);
+  color: var(--text);
+  margin-bottom: var(--spacing-sm);
+}
+
+.form-label-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: var(--spacing-sm);
+}
+
+.char-count {
+  font-size: var(--font-size-xs);
+  color: var(--text-muted);
+  font-weight: var(--font-weight-normal);
+}
+
+.char-count.warning {
+  color: #ff9500;
+}
+
+.char-count.error {
+  color: #ff4757;
+}
+
+.char-count.warning {
+  color: var(--warning);
+}
+
+.char-count.error {
+  color: var(--error);
+}
+
+.time-display {
+  padding: var(--spacing-sm) 0;
+}
+
+.time-text {
+  font-size: var(--font-size-md);
+  color: var(--text-primary);
+  font-weight: var(--font-weight-medium);
+}
+
+.form-input {
+  width: 100%;
+  height: var(--input-height);
+  padding: 0 var(--input-padding-x);
+  background: var(--bg-primary);
+
+  border-radius: var(--input-border-radius);
+  font-size: var(--font-size-md);
+  color: var(--text);
+  transition: all var(--transition-fast) var(--ease-in-out);
+}
+
+.form-input:focus {
+  border-color: var(--input-focus-border-color);
+  box-shadow: 0 0 0 4rpx var(--primary-10);
+}
+
+.form-textarea {
+  width: 100%;
+  min-height: 200rpx;
+  padding: var(--spacing-md);
+  background: var(--bg-primary);
+
+  border-radius: var(--input-border-radius);
+  font-size: var(--font-size-md);
+  color: var(--text);
+  line-height: var(--line-height-relaxed);
+  resize: none;
+  transition: all var(--transition-fast) var(--ease-in-out);
+}
+
+.form-textarea:focus {
+  border-color: var(--input-focus-border-color);
+  box-shadow: 0 0 0 4rpx var(--primary-10);
+}
+
+.mood-slider-container {
+  padding: var(--spacing-md) 0;
+}
+
+.mood-display {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  margin-bottom: var(--spacing-lg);
+}
+
+.mood-emoji-large {
+  font-size: 80rpx;
+  margin-bottom: var(--spacing-sm);
+}
+
+.mood-label-large {
+  font-size: var(--font-size-lg);
+  color: var(--text-primary);
+  font-weight: var(--font-weight-medium);
+}
+
+.mood-slider {
+  width: 100%;
+  margin: var(--spacing-lg) 0;
+}
+
+.mood-scale {
+  display: flex;
+  justify-content: space-between;
+  margin-top: var(--spacing-sm);
+}
+
+.scale-label {
+  font-size: var(--font-size-lg);
+  color: var(--text-secondary);
+}
+
+.editor-footer {
+  display: flex;
+  gap: var(--spacing-md);
+  padding: var(--spacing-lg);
+
+}
+
+.editor-btn {
+  flex: 1;
+  height: var(--button-height-md);
+  border-radius: var(--button-border-radius);
+  font-size: var(--font-size-md);
+  font-weight: var(--font-weight-medium);
+  border: none;
+  transition: all var(--transition-normal) var(--ease-in-out);
+  min-height: 44px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+}
+
+.editor-btn.cancel {
+  background: var(--bg-secondary);
+  color: var(--text-secondary);
+}
+
+.editor-btn.cancel.active {
+  background: var(--border);
+  color: var(--text);
+}
+
+.editor-btn.save {
+  background: var(--accent);
+  color: var(--text);
+  box-shadow: var(--shadow-sm);
+}
+
+.editor-btn.save.active {
+  background: var(--accent-dark);
+  transform: translateY(-1rpx);
+}
+
+.editor-btn.disabled {
+  opacity: 0.5;
+  pointer-events: none;
+}
+
+/* ============================================================================
+   7. 响应式适配
+   ============================================================================ */
+/* ============================================================================
+   滑动删除功能样式
+   ============================================================================ */
+.diary-item-container {
+  position: relative;
+  margin-bottom: var(--spacing-xl);
+}
+
+.swipe-container {
+  width: 100%;
+  height: 160rpx;
+  position: relative;
+  border-radius: var(--border-radius-lg);
+}
+
+.diary-card {
+  width: 100%;
+  height: 160rpx;
+  position: relative;
+  z-index: 2;
+  will-change: transform;
+}
+
+.delete-bg {
+  position: absolute;
+  top: 0;
+  right: 0;
+  bottom: 0;
+  width: 80rpx;
+  background: transparent;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 1;
+}
+
+.delete-btn {
+  width: 80rpx;
+  height: 80rpx;
+  background: linear-gradient(135deg, #ff4757 0%, #ff3742 100%);
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: all var(--transition-fast) var(--ease-in-out);
+  box-shadow: 0 2rpx 8rpx rgba(255, 71, 87, 0.3);
+  border: none;
+}
+
+.delete-btn.active {
+  background: rgba(255, 255, 255, 0.3);
+  transform: scale(0.95);
+}
+
+.delete-text {
+  color: #ffffff;
+  font-size: 22rpx;
+  font-weight: var(--font-weight-bold);
+  text-shadow: 0 1rpx 3rpx rgba(0, 0, 0, 0.3);
+}
+
+/* 滑动状态下的日记卡片样式调整 */
+.diary-card .diary-item {
+  margin-bottom: 0;
+  border-radius: var(--border-radius-lg);
+  background: var(--bg-primary);
+  height: 100%;
+  cursor: pointer;
+  user-select: none;
+}
+
+@media screen and (max-width: 750rpx) {
+  .calendar-container {
+    padding: 0;
+  }
+  
+  .top-nav {
+    padding: var(--spacing-md);
+  }
+  
+  .calendar-section {
+    margin: var(--spacing-sm);
+  }
+  
+  .diary-list-section {
+    padding: var(--spacing-md);
+  }
+  
+  .mood-selector {
+    grid-template-columns: repeat(2, 1fr);
+  }
+  
+  .editor-modal {
+    padding: var(--spacing-md);
+  }
+  
+  .delete-bg {
+    width: 140rpx;
+  }
+  
+  .delete-btn {
+    width: 100rpx;
+    height: 50rpx;
+  }
+  
+  .delete-text {
+    font-size: var(--font-size-xs);
+  }
+}
+
+/* ============================================================================
+   8. 动画效果
+   ============================================================================ */
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+    transform: translateY(20rpx);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes slideUp {
+  from {
+    transform: translateY(100%);
+  }
+  to {
+    transform: translateY(0);
+  }
+}
+
+
+
+.editor-container {
+  animation: slideUp var(--transition-normal) var(--ease-out);
+}
+
+/* 减少动画的用户偏好设置 */
+@media (prefers-reduced-motion: reduce) {
+  view,
+  text,
+  button,
+  input,
+  textarea {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}

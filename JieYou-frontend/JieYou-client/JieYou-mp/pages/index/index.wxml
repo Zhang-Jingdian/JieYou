@@ -1,0 +1,134 @@
+<!-- 
+****************************************************************************
+* 首页模板文件
+* 解忧百宝箱小程序 - 宝藏分享页面UI结构
+* 
+* 功能模块：
+* 1. 顶部导航栏（推荐/关注标签页切换）
+* 2. 搜索和添加功能按钮
+* 3. 双列瀑布流布局展示帖子卡片
+* 4. 帖子卡片（封面图、标题、用户信息、点赞统计）
+* 5. 加载状态提示组件
+* 
+* @author Zhang Jingdian
+* @date 2025-09-13
+* @version 1.0.0
+****************************************************************************
+-->
+<view class="index-container">
+  <!-- ========================================
+       页面头部区域
+       包含标签页切换和功能按钮
+       ======================================== -->
+  <view class="header">
+    <view class="header-top">
+      <!-- 标签页 -->
+      <view class="tabs">
+        <view class="tab-item {{currentTab === 'recommend' ? 'active' : ''}}" 
+              bindtap="switchTab" data-tab="recommend">
+          <text class="tab-text">推荐</text>
+        </view>
+        <view class="tab-item {{currentTab === 'follow' ? 'active' : ''}}" 
+              bindtap="switchTab" data-tab="follow">
+          <text class="tab-text">关注</text>
+        </view>
+      </view>
+      
+      <view class="header-buttons">
+        <view class="header-btn search-btn" bindtap="navigateToSearch">
+          <image class="btn-icon" src="/images/index/search.svg"></image>
+        </view>
+        <view class="header-btn add-btn">
+          <image class="btn-icon" src="/images/index/add.svg"></image>
+        </view>
+      </view>
+    </view>
+  </view>
+
+  <!-- ========================================
+       内容展示区域 - 双列瀑布流布局
+       左右两列动态分配帖子卡片
+       ======================================== -->
+  <view class="waterfall-container">
+    <view class="waterfall-column">
+      <block wx:for="{{leftColumnPosts}}" wx:key="postId">
+        <view class="index-card">
+          <!-- 帖子封面图片区域 -->
+          <view class="card-cover" wx:if="{{item.imagesUrl && item.imagesUrl.length > 0}}">
+            <image class="cover-image" 
+                   src="{{item.imagesUrl[0]}}" 
+                   mode="aspectFill"
+                   bindtap="viewPostDetail"
+                   data-post-id="{{item.postId}}"></image>
+          </view>
+          
+          <!-- 卡片内容信息区域 -->
+          <view class="card-content">
+            <view class="card-title" wx:if="{{item.title}}" bindtap="viewPostDetail" data-post-id="{{item.postId}}">{{item.title}}</view>
+            
+
+            
+            <!-- 用户信息和互动统计区域 -->
+            <view class="card-user">
+              <image class="user-avatar" src="{{item.avatar}}" mode="aspectFill"></image>
+              <text class="username">{{item.author}}</text>
+              <view class="card-stats">
+                <view class="stat-item {{item.isLiked ? 'liked' : ''}}" bindtap="toggleLike" data-post-id="{{item.postId}}" hover-class="none">
+                  <image class="stat-icon" src="{{item.isLiked ? '/images/index/stat-active.svg' : '/images/index/stat.svg'}}" mode="aspectFit"></image>
+                  <text class="stat-text">{{item.likeCount || 0}}</text>
+                </view>
+              </view>
+            </view>
+          </view>
+        </view>
+      </block>
+    </view>
+    
+    <view class="waterfall-column">
+      <block wx:for="{{rightColumnPosts}}" wx:key="postId">
+        <view class="index-card">
+          <!-- 帖子封面图片区域 -->
+          <view class="card-cover" wx:if="{{item.imagesUrl && item.imagesUrl.length > 0}}">
+            <image class="cover-image" 
+                   src="{{item.imagesUrl[0]}}" 
+                   mode="aspectFill"
+                   bindtap="viewPostDetail"
+                   data-post-id="{{item.postId}}"></image>
+          </view>
+          
+          <!-- 卡片内容信息区域 -->
+          <view class="card-content">
+            <view class="card-title" wx:if="{{item.title}}" bindtap="viewPostDetail" data-post-id="{{item.postId}}">{{item.title}}</view>
+            
+
+            
+            <!-- 用户信息和互动统计区域 -->
+            <view class="card-user">
+              <image class="user-avatar" src="{{item.avatar}}" mode="aspectFill"></image>
+              <text class="username">{{item.author}}</text>
+              <view class="card-stats">
+                <view class="stat-item" bindtap="toggleLike" data-post-id="{{item.postId}}" hover-class="none">
+                  <image class="stat-icon" src="{{item.isLiked ? '/images/index/stat-active.svg' : '/images/index/stat.svg'}}" mode="aspectFit"></image>
+                  <text class="stat-text">{{item.likeCount || 0}}</text>
+                </view>
+              </view>
+            </view>
+          </view>
+        </view>
+      </block>
+    </view>
+  </view>
+
+  <!-- ========================================
+       加载状态提示区域
+       显示数据加载中的动画和文字提示
+       ======================================== -->
+  <view class="loading-section" wx:if="{{loading}}">
+    <view class="loading-spinner"></view>
+    <text class="loading-text">加载中...</text>
+  </view>
+
+</view>
+
+<!-- Toast 组件 -->
+<toast id="toast" />

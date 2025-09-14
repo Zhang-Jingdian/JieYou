@@ -1,0 +1,242 @@
+/**
+ * 样式示例 - 汝青·雅调主题
+ * 展示如何正确使用统一的变量系统
+ */
+
+@import "variables.wxss";
+
+/* ==================== 按钮示例 ==================== */
+
+/* 主要按钮 - 使用主色 */
+.btn-primary-example {
+  background: var(--primary);
+  color: var(--text);
+  border: 2rpx solid rgba(36, 52, 71, 0.06);
+  padding: var(--spacing-sm) var(--spacing-md);
+  border-radius: var(--button-border-radius);
+  min-height: var(--button-height-md);
+  font-weight: var(--font-weight-medium);
+  transition: all var(--transition-fast) var(--ease-in-out);
+}
+
+/* 小程序不支持:hover，可使用bindtouchstart/bindtouchend实现类似效果 */
+.btn-primary-example.active {
+  background: var(--primary-warm);
+  transform: translateY(-2rpx);
+  box-shadow: 0 8rpx 16rpx var(--primary-20);
+}
+
+/* CTA按钮 - 方案A：深色文字在珊瑚上（推荐） */
+.btn-cta-example {
+  background: var(--accent);
+  color: var(--text);
+  padding: var(--spacing-sm) var(--spacing-md);
+  border-radius: var(--button-border-radius);
+  min-height: var(--button-height-md);
+  font-weight: var(--font-weight-semibold);
+  box-shadow: 0 12rpx 40rpx var(--accent-10);
+  transition: all var(--transition-fast) var(--ease-in-out);
+}
+
+/* 小程序不支持:hover，可使用bindtouchstart/bindtouchend实现类似效果 */
+.btn-cta-example.active {
+  background: var(--accent-dark);
+  transform: translateY(-2rpx);
+  box-shadow: 0 16rpx 48rpx var(--accent-20);
+}
+
+/* 次要按钮 */
+.btn-secondary-example {
+  background: var(--bg-secondary);
+  color: var(--text);
+  border: 2rpx solid var(--border);
+  padding: var(--spacing-sm) var(--spacing-md);
+  border-radius: var(--button-border-radius);
+  min-height: var(--button-height-md);
+  font-weight: var(--font-weight-medium);
+  transition: all var(--transition-fast) var(--ease-in-out);
+}
+
+/* 小程序不支持:hover，可使用bindtouchstart/bindtouchend实现类似效果 */
+.btn-secondary-example.active {
+  background: var(--bg-tertiary);
+  border-color: var(--primary);
+}
+
+/* ==================== 卡片示例 ==================== */
+
+.card-example {
+  background: var(--card-bg);
+  border: 2rpx solid var(--border);
+  padding: var(--card-padding);
+  border-radius: var(--card-border-radius);
+  box-shadow: var(--card-shadow);
+  transition: box-shadow var(--transition-normal) var(--ease-in-out);
+}
+
+/* 小程序不支持:hover，可使用bindtouchstart/bindtouchend实现类似效果 */
+.card-example.active {
+  box-shadow: var(--shadow-md);
+}
+
+.card-title {
+  color: var(--text);
+  font-size: var(--font-size-lg);
+  font-weight: var(--font-weight-semibold);
+  line-height: var(--line-height-tight);
+  margin-bottom: var(--spacing-sm);
+}
+
+.card-content {
+  color: var(--text-secondary);
+  font-size: var(--font-size-md);
+  line-height: var(--line-height-normal);
+}
+
+.card-meta {
+  color: var(--text-muted);
+  font-size: var(--font-size-sm);
+  margin-top: var(--spacing-sm);
+}
+
+/* ==================== 状态提示示例 ==================== */
+
+.alert-success-example {
+  background: rgba(82, 196, 26, 0.1);
+  border-left: 8rpx solid var(--success);
+  color: var(--success);
+  padding: var(--spacing-md);
+  border-radius: var(--border-radius-sm);
+  margin: var(--spacing-sm) 0;
+}
+
+.alert-warning-example {
+  background: rgba(250, 173, 20, 0.1);
+  border-left: 8rpx solid var(--warning);
+  color: var(--warning);
+  padding: var(--spacing-md);
+  border-radius: var(--border-radius-sm);
+  margin: var(--spacing-sm) 0;
+}
+
+.alert-error-example {
+  background: rgba(245, 34, 45, 0.1);
+  border-left: 8rpx solid var(--error);
+  color: var(--error);
+  padding: var(--spacing-md);
+  border-radius: var(--border-radius-sm);
+  margin: var(--spacing-sm) 0;
+}
+
+/* ==================== 表单示例 ==================== */
+
+.form-group-example {
+  margin-bottom: var(--spacing-lg);
+}
+
+.form-label-example {
+  display: block;
+  color: var(--form-label-color);
+  font-size: var(--font-size-sm);
+  font-weight: var(--font-weight-medium);
+  margin-bottom: var(--spacing-xs);
+}
+
+.form-input-example {
+  width: 100%;
+  height: var(--input-height);
+  padding: 0 var(--input-padding-x);
+  background: var(--form-input-bg);
+  border: 2rpx solid var(--form-input-border);
+  border-radius: var(--input-border-radius);
+  color: var(--text);
+  font-size: var(--font-size-md);
+  transition: border-color var(--transition-fast) var(--ease-in-out);
+  box-sizing: border-box;
+}
+
+.form-input-example:focus {
+  border-color: var(--input-focus-border-color);
+  outline: 4rpx solid var(--primary-10);
+  outline-offset: 2rpx;
+}
+
+/* ==================== 导航示例 ==================== */
+
+.navbar-example {
+  height: var(--navbar-height);
+  background: var(--navbar-bg);
+  border-bottom: 2rpx solid var(--navbar-border-color);
+  display: flex;
+  align-items: center;
+  padding: 0 var(--spacing-lg);
+}
+
+.navbar-title {
+  color: var(--navbar-text-color);
+  font-size: var(--font-size-lg);
+  font-weight: var(--font-weight-semibold);
+}
+
+.tabbar-example {
+  height: var(--tab-height);
+  background: var(--tabbar-bg);
+  border-top: 2rpx solid var(--tab-border-color);
+  display: flex;
+  align-items: center;
+}
+
+.tab-item {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  color: var(--tabbar-text-color);
+  font-size: var(--font-size-xs);
+  transition: color var(--transition-fast) var(--ease-in-out);
+}
+
+.tab-item.active {
+  color: var(--tabbar-text-active-color);
+}
+
+/* ==================== 可访问性增强示例 ==================== */
+
+/* 焦点状态增强 - 小程序兼容版本 */
+.btn-primary-example:focus,
+.btn-cta-example:focus,
+.btn-secondary-example:focus,
+.form-input-example:focus {
+  outline: 4rpx solid var(--primary-20);
+  outline-offset: 2rpx;
+}
+
+/* 减少动画（用户偏好） */
+@media (prefers-reduced-motion: reduce) {
+  .btn-primary-example.active,
+  .btn-cta-example.active {
+    transform: none;
+  }
+  
+  .card-example {
+    transition: none;
+  }
+}
+
+/* ==================== 响应式示例 ==================== */
+
+/* 小屏幕适配 */
+@media (max-width: 640rpx) {
+  .btn-primary-example,
+  .btn-cta-example,
+  .btn-secondary-example {
+    width: 100%;
+    margin-bottom: var(--spacing-sm);
+  }
+  
+  .card-example {
+    margin: var(--spacing-sm);
+    padding: var(--spacing-md);
+  }
+}

@@ -1,0 +1,526 @@
+/**
+ * ============================================================================
+ * 月份选择页面样式文件 - 汝青·雅调主题
+ * 解忧百宝箱小程序 - 月份选择页面UI样式定义
+ * 
+ * 样式模块划分：
+ * 1. 页面容器和基础布局样式
+ * 2. 顶部导航栏样式（年份切换、返回按钮）
+ * 3. 月份网格样式（卡片布局、选中状态、交互效果）
+ * 4. 月份卡片样式（内容展示、状态指示、动画效果）
+ * 5. 空状态样式（无数据时的友好提示）
+ * 6. 动画效果定义（淡入、缩放、滑动等过渡动画）
+ * 7. 响应式适配（小屏幕和大屏幕的样式调整）
+ * 
+ * 设计特色：
+ * - 汝青·雅调配色方案，温润天青为主色调
+ * - 现代化卡片式设计语言
+ * - 柔和的渐变背景和阴影效果
+ * - 丰富的交互反馈和状态变化
+ * - 完整的响应式布局支持
+ * - 符合WCAG 2.1 AA标准的颜色对比
+ * - 流畅的动画过渡效果
+ * 
+ * @author Zhang Jingdian
+ * @date 2025-09-13
+ * @version 2.0.0 - 汝青·雅调主题版本
+ * ============================================================================
+ */
+
+/* 引入统一的样式变量和基础样式 */
+@import '/styles/base.wxss';
+@import '/styles/variables.wxss';
+
+/* ============================================================================
+   1. 页面容器和基础布局样式
+   ============================================================================ */
+.month-select-container {
+  min-height: 100vh;
+  background: var(--bg);
+  display: flex;
+  flex-direction: column;
+}
+
+/* ============================================================================
+   2. 顶部导航栏样式
+   ============================================================================ */
+.top-nav {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: var(--spacing-lg);
+  background: var(--bg-primary);
+
+  box-shadow: var(--shadow-xs);
+  position: sticky;
+  top: 0;
+  z-index: var(--z-index-sticky);
+}
+
+.nav-left {
+  display: flex;
+  align-items: center;
+}
+
+.back-btn {
+  width: 80rpx;
+  height: 80rpx;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: var(--font-size-xl);
+  color: var(--text-secondary);
+  border-radius: var(--border-radius-round);
+  transition: all var(--transition-fast) var(--ease-in-out);
+  min-height: 44px;
+}
+
+.back-btn.active {
+  background: var(--bg-secondary);
+  color: var(--text);
+  transform: translateX(-2rpx);
+}
+
+.nav-center {
+  display: flex;
+  align-items: center;
+  gap: var(--spacing-md);
+  flex: 1;
+  justify-content: center;
+}
+
+.year-nav {
+  display: flex;
+  align-items: center;
+  gap: var(--spacing-sm);
+}
+
+.year-arrow {
+  width: 60rpx;
+  height: 60rpx;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: var(--font-size-lg);
+  color: var(--primary);
+  background: var(--secondary);
+  border-radius: var(--border-radius-round);
+  transition: all var(--transition-fast) var(--ease-in-out);
+  min-height: 44px;
+}
+
+.year-arrow.active {
+  background: var(--primary);
+  color: var(--white);
+  transform: scale(0.95);
+}
+
+.current-year {
+  font-size: var(--font-size-xxl);
+  font-weight: var(--font-weight-bold);
+  color: var(--text);
+  min-width: 120rpx;
+  text-align: center;
+}
+
+/* ============================================================================
+   3. 月份网格样式
+   ============================================================================ */
+.month-grid-section {
+  flex: 1;
+  padding: var(--spacing-lg);
+}
+
+.month-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: var(--spacing-lg);
+  padding: var(--spacing-md) 0;
+}
+
+/* ============================================================================
+   4. 月份卡片样式
+   ============================================================================ */
+.month-card {
+  background: var(--bg-primary);
+  border-radius: var(--border-radius-lg);
+  box-shadow: var(--shadow-md);
+  overflow: hidden;
+  transition: all var(--transition-normal) var(--ease-in-out);
+  cursor: pointer;
+  position: relative;
+}
+
+.month-card.active {
+  transform: translateY(-4rpx);
+  box-shadow: var(--shadow-md);
+}
+
+.month-card.current {
+  background: var(--primary-5);
+  box-shadow: var(--shadow-lg);
+  transform: translateY(-2rpx);
+}
+
+.month-card.selected {
+  background: var(--accent);
+  box-shadow: var(--shadow-lg);
+  transform: translateY(-2rpx);
+}
+
+.month-card.has-diary {
+  box-shadow: var(--shadow-md), inset 4rpx 0 0 var(--accent);
+}
+
+.month-content {
+  padding: var(--spacing-lg);
+  text-align: center;
+  position: relative;
+}
+
+.month-number {
+  font-size: var(--font-size-xl);
+  font-weight: var(--font-weight-bold);
+  color: var(--text);
+  margin-bottom: var(--spacing-sm);
+  transition: all var(--transition-fast) var(--ease-in-out);
+}
+
+.month-card.current .month-number {
+  color: var(--primary);
+}
+
+.month-card.selected .month-number {
+  color: var(--white);
+}
+
+.month-name {
+  font-size: var(--font-size-sm);
+  color: var(--text-secondary);
+  font-weight: var(--font-weight-medium);
+  margin-bottom: var(--spacing-md);
+  transition: all var(--transition-fast) var(--ease-in-out);
+}
+
+.month-card.current .month-name {
+  color: var(--primary-dark);
+}
+
+.month-card.selected .month-name {
+  color: var(--white);
+  opacity: 0.9;
+}
+
+.month-stats {
+  display: flex;
+  flex-direction: column;
+  gap: var(--spacing-xs);
+}
+
+.diary-count {
+  font-size: var(--font-size-xs);
+  color: var(--text-muted);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--spacing-xs);
+}
+
+.month-card.current .diary-count {
+  color: var(--primary);
+}
+
+.month-card.selected .diary-count {
+  color: var(--white);
+  opacity: 0.8;
+}
+
+.count-number {
+  font-weight: var(--font-weight-semibold);
+}
+
+.mood-indicator {
+  display: flex;
+  justify-content: center;
+  gap: var(--spacing-xs);
+  margin-top: var(--spacing-xs);
+}
+
+.mood-dot {
+  width: 8rpx;
+  height: 8rpx;
+  border-radius: var(--border-radius-round);
+  background: var(--accent);
+  opacity: 0.6;
+  transition: all var(--transition-fast) var(--ease-in-out);
+}
+
+.mood-dot.active {
+  opacity: 1;
+  transform: scale(1.2);
+}
+
+.mood-dot.happy {
+  background: var(--accent);
+}
+
+.mood-dot.sad {
+  background: var(--complement);
+}
+
+.mood-dot.calm {
+  background: var(--primary);
+}
+
+.mood-dot.excited {
+  background: var(--warning);
+}
+
+.current-indicator {
+  position: absolute;
+  top: var(--spacing-sm);
+  right: var(--spacing-sm);
+  width: 16rpx;
+  height: 16rpx;
+  background: var(--primary);
+  border-radius: var(--border-radius-round);
+  box-shadow: 0 0 0 2rpx var(--bg-primary);
+}
+
+.month-card.selected .current-indicator {
+  background: var(--white);
+  box-shadow: 0 0 0 2rpx var(--accent);
+}
+
+/* ============================================================================
+   5. 空状态样式
+   ============================================================================ */
+.empty-state {
+  text-align: center;
+  padding: var(--spacing-xxl);
+  margin-top: var(--spacing-xl);
+}
+
+.empty-icon {
+  font-size: 120rpx;
+  margin-bottom: var(--spacing-lg);
+  opacity: 0.6;
+  color: var(--text-muted);
+}
+
+.empty-text {
+  font-size: var(--font-size-md);
+  color: var(--text-secondary);
+  margin-bottom: var(--spacing-sm);
+  display: block;
+}
+
+.empty-hint {
+  font-size: var(--font-size-sm);
+  color: var(--text-muted);
+  display: block;
+}
+
+/* ============================================================================
+   6. 响应式适配
+   ============================================================================ */
+@media screen and (max-width: 750rpx) {
+  .month-select-container {
+    padding: 0;
+  }
+  
+  .top-nav {
+    padding: var(--spacing-md);
+  }
+  
+  .month-grid-section {
+    padding: var(--spacing-md);
+  }
+  
+  .month-grid {
+    grid-template-columns: repeat(2, 1fr);
+    gap: var(--spacing-md);
+  }
+  
+  .month-content {
+    padding: var(--spacing-md);
+  }
+  
+  .current-year {
+    font-size: var(--font-size-xl);
+    min-width: 100rpx;
+  }
+}
+
+@media screen and (max-width: 480rpx) {
+  .month-grid {
+    grid-template-columns: 1fr;
+    gap: var(--spacing-sm);
+  }
+  
+  .month-card {
+    margin: 0 var(--spacing-sm);
+  }
+}
+
+/* ============================================================================
+   7. 动画效果
+   ============================================================================ */
+@keyframes fadeInUp {
+  from {
+    opacity: 0;
+    transform: translateY(30rpx);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes scaleIn {
+  from {
+    opacity: 0;
+    transform: scale(0.9);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+@keyframes slideInLeft {
+  from {
+    opacity: 0;
+    transform: translateX(-30rpx);
+  }
+  to {
+    opacity: 1;
+    transform: translateX(0);
+  }
+}
+
+.month-card {
+  animation: fadeInUp var(--transition-normal) var(--ease-out);
+}
+
+.month-card:nth-child(1) { animation-delay: 0ms; }
+.month-card:nth-child(2) { animation-delay: 50ms; }
+.month-card:nth-child(3) { animation-delay: 100ms; }
+.month-card:nth-child(4) { animation-delay: 150ms; }
+.month-card:nth-child(5) { animation-delay: 200ms; }
+.month-card:nth-child(6) { animation-delay: 250ms; }
+.month-card:nth-child(7) { animation-delay: 300ms; }
+.month-card:nth-child(8) { animation-delay: 350ms; }
+.month-card:nth-child(9) { animation-delay: 400ms; }
+.month-card:nth-child(10) { animation-delay: 450ms; }
+.month-card:nth-child(11) { animation-delay: 500ms; }
+.month-card:nth-child(12) { animation-delay: 550ms; }
+
+.top-nav {
+  animation: slideInLeft var(--transition-normal) var(--ease-out);
+}
+
+.current-indicator {
+  animation: scaleIn var(--transition-slow) var(--ease-out) 0.8s;
+}
+
+.mood-dot {
+  animation: scaleIn var(--transition-normal) var(--ease-out);
+}
+
+.mood-dot:nth-child(1) { animation-delay: 0.1s; }
+.mood-dot:nth-child(2) { animation-delay: 0.15s; }
+.mood-dot:nth-child(3) { animation-delay: 0.2s; }
+.mood-dot:nth-child(4) { animation-delay: 0.25s; }
+.mood-dot:nth-child(5) { animation-delay: 0.3s; }
+
+/* 减少动画的用户偏好设置 */
+@media (prefers-reduced-motion: reduce) {
+  view,
+  text,
+  button,
+  input,
+  textarea {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+  
+  .month-card {
+    animation: none;
+  }
+  
+  .top-nav {
+    animation: none;
+  }
+  
+  .current-indicator {
+    animation: none;
+  }
+  
+  .mood-dot {
+    animation: none;
+  }
+}
+
+/* ============================================================================
+   8. 特殊状态样式
+   ============================================================================ */
+.month-card.loading {
+  opacity: 0.6;
+  pointer-events: none;
+}
+
+.month-card.loading .month-content {
+  position: relative;
+}
+
+.month-card.loading .month-content::after {
+  content: '';
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: 20rpx;
+  height: 20rpx;
+  margin: -10rpx 0 0 -10rpx;
+
+  border-top-color: var(--primary);
+  border-radius: var(--border-radius-round);
+  animation: spin 1s linear infinite;
+}
+
+@keyframes spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+/* 高对比度模式支持 */
+@media (prefers-contrast: high) {
+  .month-card {
+  
+  }
+  
+  .month-card.current {
+  
+  }
+  
+  .month-card.selected {
+  
+  }
+  
+  .mood-dot {
+  
+  }
+}
+
+/* 深色主题适配增强 */
+@media (prefers-color-scheme: dark) {
+  .month-card {
+    box-shadow: var(--shadow-sm), inset 0 1rpx 0 rgba(255, 255, 255, 0.1);
+  }
+  
+  .month-card.active {
+    box-shadow: var(--shadow-md), inset 0 1rpx 0 rgba(255, 255, 255, 0.15);
+  }
+}

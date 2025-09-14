@@ -1,0 +1,178 @@
+/* 错误处理组件样式 */
+.error-container {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 100vh;
+  padding: 40rpx;
+  background: linear-gradient(135deg, #f5f7fa 0%, #c3cfe2 100%);
+}
+
+.error-content {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  max-width: 600rpx;
+  width: 100%;
+}
+
+/* 错误图标 */
+.error-icon {
+  margin-bottom: 40rpx;
+  width: 120rpx;
+  height: 120rpx;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: rgba(255, 255, 255, 0.9);
+  border-radius: 50%;
+  box-shadow: 0 8rpx 32rpx rgba(0, 0, 0, 0.1);
+}
+
+.icon-text {
+  font-size: 60rpx;
+  line-height: 1;
+}
+
+/* 错误标题 */
+.error-title {
+  font-size: 36rpx;
+  font-weight: 600;
+  color: #2c3e50;
+  margin-bottom: 20rpx;
+  line-height: 1.4;
+}
+
+/* 错误描述 */
+.error-message {
+  font-size: 28rpx;
+  color: #7f8c8d;
+  line-height: 1.6;
+  margin-bottom: 60rpx;
+  max-width: 500rpx;
+}
+
+/* 操作按钮区域 */
+.error-actions {
+  display: flex;
+  flex-direction: column;
+  gap: 24rpx;
+  width: 100%;
+  max-width: 400rpx;
+}
+
+.error-btn {
+  width: 100%;
+  height: 88rpx;
+  border-radius: 44rpx;
+  font-size: 32rpx;
+  font-weight: 500;
+  border: none;
+  transition: all 0.3s ease;
+  box-shadow: 0 4rpx 16rpx rgba(0, 0, 0, 0.1);
+}
+
+/* 重试按钮 */
+.retry-btn {
+  background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+  color: #ffffff;
+}
+
+.retry-btn:active {
+  transform: translateY(2rpx);
+  box-shadow: 0 2rpx 8rpx rgba(0, 0, 0, 0.2);
+}
+
+/* 返回按钮 */
+.back-btn {
+  background: #ffffff;
+  color: #667eea;
+  border: 2rpx solid #667eea;
+}
+
+.back-btn:active {
+  background: #f8f9ff;
+  transform: translateY(2rpx);
+}
+
+/* 自定义内容区域 */
+.error-custom {
+  margin-top: 40rpx;
+  width: 100%;
+}
+
+/* 响应式适配 */
+@media (max-width: 750rpx) {
+  .error-container {
+    padding: 32rpx 24rpx;
+  }
+  
+  .error-icon {
+    width: 100rpx;
+    height: 100rpx;
+    margin-bottom: 32rpx;
+  }
+  
+  .icon-text {
+    font-size: 50rpx;
+  }
+  
+  .error-title {
+    font-size: 32rpx;
+    margin-bottom: 16rpx;
+  }
+  
+  .error-message {
+    font-size: 26rpx;
+    margin-bottom: 48rpx;
+  }
+  
+  .error-btn {
+    height: 80rpx;
+    font-size: 30rpx;
+  }
+  
+  .error-actions {
+    gap: 20rpx;
+  }
+}
+
+/* 动画效果 */
+.error-container {
+  animation: fadeInUp 0.6s ease;
+}
+
+@keyframes fadeInUp {
+  from {
+    opacity: 0;
+    transform: translateY(60rpx);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* 图标动画 */
+.error-icon {
+  animation: bounceIn 0.8s ease 0.2s both;
+}
+
+@keyframes bounceIn {
+  0% {
+    opacity: 0;
+    transform: scale(0.3);
+  }
+  50% {
+    opacity: 1;
+    transform: scale(1.05);
+  }
+  70% {
+    transform: scale(0.9);
+  }
+  100% {
+    opacity: 1;
+    transform: scale(1);
+  }
+}

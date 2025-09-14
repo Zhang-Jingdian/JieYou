@@ -1,0 +1,99 @@
+/**
+ * 全局样式文件
+ * 解忧百宝箱小程序
+ */
+
+/* 引入基础样式 */
+@import "styles/base.wxss";
+
+/* 全局容器样式 */
+.container {
+  min-height: 100vh;
+  background: var(--bg);
+}
+
+/* 页面容器 */
+.page-container {
+  min-height: 100vh;
+  padding: var(--spacing-md);
+  background: var(--bg);
+}
+
+/* 内容容器 */
+.content-container {
+  background: var(--bg-primary);
+  border-radius: var(--border-radius-lg);
+  box-shadow: var(--shadow-sm);
+  overflow: hidden;
+}
+
+/* 安全区域适配 */
+.safe-area-top {
+  padding-top: constant(safe-area-inset-top);
+  padding-top: env(safe-area-inset-top);
+}
+
+.safe-area-bottom {
+  padding-bottom: constant(safe-area-inset-bottom);
+  padding-bottom: env(safe-area-inset-bottom);
+}
+
+/* 通用动画 */
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+@keyframes slideInUp {
+  from {
+    opacity: 0;
+    transform: translateY(60rpx);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes slideInDown {
+  from {
+    opacity: 0;
+    transform: translateY(-60rpx);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes scaleIn {
+  from {
+    opacity: 0;
+    transform: scale(0.8);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+/* 动画类 */
+.fade-in {
+  animation: fadeIn 0.3s ease;
+}
+
+.slide-in-up {
+  animation: slideInUp 0.4s ease;
+}
+
+.slide-in-down {
+  animation: slideInDown 0.4s ease;
+}
+
+.scale-in {
+  animation: scaleIn 0.3s ease;
+}

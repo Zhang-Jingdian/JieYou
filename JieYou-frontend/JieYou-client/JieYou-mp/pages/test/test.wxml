@@ -1,0 +1,103 @@
+<!--心理测试页面-->
+<view class="test-container">
+  <!-- 页面头部 -->
+  <view class="test-header">
+    <view class="header-title">心理测试</view>
+    <view class="header-subtitle">了解自己，关爱心理健康</view>
+  </view>
+
+  <!-- 测试列表 -->
+  <view class="test-list" wx:if="{{!currentTest}}">
+    <view class="test-card" wx:for="{{testList}}" wx:key="id" bindtap="startTest" data-test="{{item}}">
+      <view class="card-header">
+        <view class="test-icon">{{item.icon}}</view>
+        <view class="test-info">
+          <view class="test-title">{{item.title}}</view>
+          <view class="test-desc">{{item.description}}</view>
+        </view>
+      </view>
+      <view class="card-footer">
+        <view class="test-meta">
+          <text class="duration">{{item.duration}}分钟</text>
+          <text class="questions">{{item.questionCount}}题</text>
+        </view>
+        <view class="start-btn">开始测试</view>
+      </view>
+    </view>
+  </view>
+
+  <!-- 测试进行中 -->
+  <view class="test-progress" wx:if="{{currentTest && !showResult}}">
+    <!-- 进度条 -->
+    <view class="progress-bar">
+      <view class="progress-bg">
+        <view class="progress-fill" style="width: {{(currentQuestionIndex + 1) / currentTest.questions.length * 100}}\%"></view>
+      </view>
+      <view class="progress-text">{{currentQuestionIndex + 1}}/{{currentTest.questions.length}}</view>
+    </view>
+
+    <!-- 当前题目 -->
+    <view class="question-container">
+      <view class="question-title">{{currentTest.questions[currentQuestionIndex].question}}</view>
+      <view class="options-list">
+        <view class="option-item" 
+              wx:for="{{currentTest.questions[currentQuestionIndex].options}}" 
+              wx:key="index"
+              bindtap="selectOption" 
+              data-index="{{index}}"
+              class="{{selectedOption === index ? 'selected' : ''}}">
+          <view class="option-label">{{item.label}}</view>
+          <view class="option-text">{{item.text}}</view>
+        </view>
+      </view>
+    </view>
+
+    <!-- 操作按钮 -->
+    <view class="test-actions">
+      <button class="prev-btn" bindtap="prevQuestion" disabled="{{currentQuestionIndex === 0}}">上一题</button>
+      <button class="next-btn" bindtap="nextQuestion" disabled="{{selectedOption === null}}">{{currentQuestionIndex === currentTest.questions.length - 1 ? '完成测试' : '下一题'}}</button>
+    </view>
+  </view>
+
+  <!-- 测试结果 -->
+  <view class="test-result" wx:if="{{showResult}}">
+    <view class="result-header">
+      <view class="result-icon">🎯</view>
+      <view class="result-title">测试完成</view>
+      <view class="result-subtitle">{{currentTest.title}}</view>
+    </view>
+
+    <view class="result-content">
+      <view class="score-section">
+        <view class="score-label">您的得分</view>
+        <view class="score-value">{{testResult.score}}</view>
+        <view class="score-level">{{testResult.level}}</view>
+      </view>
+
+      <view class="analysis-section">
+        <view class="analysis-title">结果分析</view>
+        <view class="analysis-text">{{testResult.analysis}}</view>
+      </view>
+
+      <view class="suggestions-section">
+        <view class="suggestions-title">建议</view>
+        <view class="suggestion-item" wx:for="{{testResult.suggestions}}" wx:key="index">
+          <view class="suggestion-icon">💡</view>
+          <view class="suggestion-text">{{item}}</view>
+        </view>
+      </view>
+    </view>
+
+    <view class="result-actions">
+      <button class="retry-btn" bindtap="retryTest">重新测试</button>
+      <button class="back-btn" bindtap="backToList">返回列表</button>
+      <button class="share-btn" bindtap="shareResult">分享结果</button>
+    </view>
+  </view>
+
+  <!-- 加载状态 -->
+  <view class="loading" wx:if="{{loading}}">
+    <view class="loading-icon"></view>
+    <view class="loading-text">加载中...</view>
+  </view>
+</view>

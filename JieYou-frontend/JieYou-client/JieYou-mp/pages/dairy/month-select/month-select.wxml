@@ -1,0 +1,57 @@
+<!--
+============================================================================
+月份选择页面模板文件
+解忧百宝箱小程序 - 月份选择界面
+
+功能模块：
+1. 顶部年份导航栏 - 支持年份切换
+2. 月份卡片网格 - 12个月份卡片展示，包含插图、进度条和统计信息
+
+@author Zhang Jingdian
+@date 2025-09-13
+@version 1.0.0
+============================================================================
+-->
+
+<!-- 页面容器 -->
+<view class="month-select-container">
+  <!-- 顶部年份导航栏 - 包含年份切换按钮和当前年份显示 -->
+  <view class="top-nav">
+    <view class="nav-left">
+      <text class="nav-arrow" bindtap="prevYear">‹</text>
+    </view>
+    <view class="nav-center">
+      <text class="current-year">{{currentYear}}年</text>
+    </view>
+    <view class="nav-right">
+      <text class="nav-arrow" bindtap="nextYear">›</text>
+    </view>
+  </view>
+
+  <!-- 月份卡片网格 - 3x4网格布局展示12个月份 -->
+  <view class="month-grid">
+    <!-- 月份卡片项 - 循环渲染12个月份卡片 -->
+    <view class="month-card-item" wx:for="{{monthCards}}" wx:key="index" 
+          bindtap="selectMonth" data-month="{{item.month}}">
+      <!-- 月份卡片容器 - 渐变背景色 -->
+      <view class="month-card" style="background: {{item.bgColor}}">
+        <!-- 日期信息区域 -->
+        <view class="card-date">
+          <text class="card-day">{{item.day}}</text>
+          <text class="card-month-text">{{item.monthText}}</text>
+        </view>
+        <!-- 季节插图区域 -->
+        <view class="card-illustration">
+          <image class="card-image" src="{{item.illustration}}" mode="aspectFit"></image>
+        </view>
+        <!-- 进度统计区域 -->
+        <view class="card-progress">
+          <view class="progress-bar">
+            <view class="progress-fill" style="width: {{item.progress}}\%"></view>
+          </view>
+          <text class="progress-text">{{item.diaryCount}}/30</text>
+        </view>
+      </view>
+    </view>
+  </view>
+</view>

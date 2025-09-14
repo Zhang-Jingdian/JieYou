@@ -1,0 +1,109 @@
+/* 侧边栏组件样式 */
+.sidebar-overlay {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background: rgba(0, 0, 0, 0.5);
+  z-index: 1000;
+  display: flex;
+  justify-content: flex-start;
+}
+
+.sidebar {
+  width: 600rpx;
+  height: 100vh;
+  background: #ffffff;
+  display: flex;
+  flex-direction: column;
+  animation: slideIn 0.3s ease-out;
+}
+
+@keyframes slideIn {
+  from {
+    transform: translateX(-100%);
+  }
+  to {
+    transform: translateX(0);
+  }
+}
+
+/* 侧边栏头部 */
+.sidebar-header {
+  padding: 60rpx 40rpx 40rpx;
+  background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+  display: flex;
+  align-items: center;
+  gap: 24rpx;
+}
+
+.user-avatar {
+  width: 120rpx;
+  height: 120rpx;
+  border-radius: 60rpx;
+  border: 4rpx solid rgba(255, 255, 255, 0.3);
+}
+
+.user-info {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  gap: 8rpx;
+}
+
+.user-name {
+  font-size: 36rpx;
+  font-weight: 600;
+  color: #ffffff;
+}
+
+.user-desc {
+  font-size: 28rpx;
+  color: rgba(255, 255, 255, 0.8);
+}
+
+/* 菜单区域 */
+.sidebar-menu {
+  flex: 1;
+  padding: 40rpx 0;
+}
+
+.menu-item {
+  display: flex;
+  align-items: center;
+  padding: 32rpx 40rpx;
+  gap: 24rpx;
+  transition: background-color 0.2s;
+}
+
+.menu-item:active {
+  background: #f8f9fa;
+}
+
+.menu-icon {
+  font-size: 40rpx;
+  width: 60rpx;
+  text-align: center;
+}
+
+.menu-text {
+  font-size: 32rpx;
+  color: #333333;
+  font-weight: 500;
+}
+
+/* 底部区域 */
+.sidebar-footer {
+  border-top: 1rpx solid #f0f0f0;
+  padding: 20rpx 0;
+}
+
+.sidebar-footer .menu-item {
+  padding: 24rpx 40rpx;
+}
+
+.sidebar-footer .menu-text {
+  color: #666666;
+  font-size: 30rpx;
+}

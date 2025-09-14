@@ -1,0 +1,470 @@
+/**
+ * ============================================================================
+ * 日记模块主页面样式文件
+ * 解忧百宝箱小程序 - 日记管理页面样式定义
+ * 
+ * 模块划分：
+ * 1. 页面容器和基础布局样式
+ * 2. 顶部年份导航栏样式（切换按钮、年份显示）
+ * 3. 月份卡片轮播区域样式
+ * 4. 月份卡片样式（渐变背景、月份信息、进度条）
+ * 5. 日记编辑弹窗样式（表单组件、按钮、交互效果）
+ * 6. 交互动画和过渡效果
+ * 7. 响应式适配和主题变量
+ * 
+ * @author Zhang Jingdian
+ * @date 2025-09-13
+ * @version 1.0.0
+ * ============================================================================
+ */
+
+/* 引入统一的样式变量和基础样式 */
+@import '/styles/base.wxss';
+@import '/styles/variables.wxss';
+
+/* ============================================================================
+   1. 页面容器和基础布局样式
+   ============================================================================ */
+.emotion-container {
+  min-height: 100vh;
+  background: #ffffff;
+}
+
+/* ============================================================================
+   2. 顶部年份导航栏样式
+   包含年份切换按钮、当前年份显示、粘性定位等
+   ============================================================================ */
+.top-nav {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 20rpx 30rpx;
+  background: #ffffff;
+  position: sticky;
+  top: 0;
+  z-index: 100;
+}
+
+.nav-left {
+  display: flex;
+  align-items: center;
+  gap: 20rpx;
+}
+
+.nav-arrow {
+  font-size: 36rpx;
+  color: #666;
+  padding: 10rpx;
+  border-radius: 50%;
+  transition: all 0.3s ease;
+}
+
+.nav-arrow:active {
+  background: #f0f0f0;
+  transform: scale(0.95);
+}
+
+.current-year {
+  font-size: 32rpx;
+  font-weight: 600;
+  color: #333;
+}
+
+/* ============================================================================
+   3. 月份卡片轮播区域样式
+   垂直轮播容器，支持循环滚动和手势交互
+   ============================================================================ */
+.month-swiper {
+  height: calc(100vh - 120rpx);
+}
+
+.swiper-item{
+  display: flex;
+  justify-content: center; /* 水平居中 */
+  align-items: center;     /* 垂直居中 */
+  width: 100%;
+  height: 100%;
+}
+
+/* ============================================================================
+   4. 月份卡片样式
+   包含渐变背景、月份信息显示、时间进度条、日记统计等
+   ============================================================================ */
+/* 月份卡片容器 */
+.month-card {
+  border-radius: 24rpx;
+  padding: 60rpx 40rpx;
+  height: 80%;
+  width: calc(100% - 80rpx);
+  margin: 17% auto;
+  transition: all 0.3s ease;
+  position: relative;
+  overflow: hidden;
+}
+
+.month-card:active {
+  transform: scale(0.98);
+  box-shadow: 0 4rpx 16rpx rgba(0, 0, 0, 0.15);
+}
+
+/* 卡片内容容器 */
+.card-content {
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  position: relative;
+  z-index: 2;
+}
+
+/* 月份信息显示区域 */
+.month-info {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+}
+
+/* 月份数字 */
+.month-number {
+  font-size: 48rpx;
+  font-weight: 700;
+  color: #ffffff;
+  line-height: 1;
+  text-shadow: 0 2rpx 8rpx rgba(0, 0, 0, 0.2);
+}
+
+/* 月份文字 */
+.month-text {
+  font-size: 24rpx;
+  color: #ffffff;
+  font-weight: 500;
+  margin-top: 4rpx;
+  text-shadow: 0 1rpx 4rpx rgba(0, 0, 0, 0.2);
+}
+
+
+
+/* 时间进度条容器 */
+.progress-bar {
+  height: 6rpx;
+  background: rgba(255, 255, 255, 0.3);
+  border-radius: 3rpx;
+  overflow: hidden;
+  margin-bottom: 12rpx;
+}
+
+/* 进度条填充 */
+.progress-fill {
+  height: 100%;
+  background: #ffffff;
+  border-radius: 3rpx;
+  transition: width 0.3s ease;
+}
+
+/* 日记数量统计 */
+.diary-count {
+  font-size: 20rpx;
+  color: #ffffff;
+  font-weight: 500;
+  text-shadow: 0 1rpx 4rpx rgba(0, 0, 0, 0.2);
+}
+
+
+
+
+
+
+
+/* ============================================================================
+   5. 日记编辑弹窗样式
+   包含模态弹窗容器、表单组件、按钮交互等
+   ============================================================================ */
+/* 编辑器弹窗遮罩 */
+.editor-modal {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background: rgba(0, 0, 0, 0.5);
+  display: flex;
+  align-items: flex-end;
+  z-index: 1000;
+  animation: fadeIn 0.3s ease;
+}
+
+/* 编辑器弹窗容器 */
+.editor-container {
+  background: #ffffff;
+  border-radius: 24rpx 24rpx 0 0;
+  width: 100%;
+
+  display: flex;
+  flex-direction: column;
+  animation: slideUp 0.3s ease;
+}
+
+/* 编辑器头部 */
+.editor-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 30rpx;
+  border-bottom: 2rpx solid #f5f5f5;
+}
+
+/* 编辑器标题 */
+.editor-title {
+  font-size: 36rpx;
+  font-weight: 600;
+  color: #333;
+}
+
+/* 关闭按钮 */
+.close-btn {
+  font-size: 48rpx;
+  color: #999;
+  width: 60rpx;
+  height: 60rpx;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 50%;
+  transition: all 0.3s ease;
+}
+
+.close-btn:active {
+  background: #f0f0f0;
+  transform: scale(0.95);
+}
+
+/* 编辑器内容区域 */
+.editor-content {
+  flex: 1;
+  padding: 30rpx;
+  overflow-y: auto;
+  display: flex;
+  flex-direction: column;
+  gap: 30rpx;
+}
+
+/* 表单组 */
+.form-group {
+  display: flex;
+  flex-direction: column;
+  gap: 16rpx;
+}
+
+/* 表单标签 */
+.form-label {
+  font-size: 28rpx;
+  font-weight: 600;
+  color: #333;
+}
+
+/* 日期选择器 */
+.date-picker {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 20rpx;
+  background: #f8f9ff;
+  border-radius: 12rpx;
+  border: 2rpx solid #e0e0e0;
+}
+
+/* 日期文本 */
+.date-text {
+  font-size: 28rpx;
+  color: #333;
+}
+
+/* 选择器箭头 */
+.picker-arrow {
+  font-size: 24rpx;
+  color: #999;
+}
+
+/* 表单输入框 */
+.form-input {
+  padding: 20rpx;
+  background: #f8f9ff;
+  border-radius: 12rpx;
+  border: 2rpx solid #e0e0e0;
+  font-size: 28rpx;
+  color: #333;
+  transition: all 0.3s ease;
+}
+
+.form-input:focus {
+  border-color: #6c5ce7;
+  background: #ffffff;
+}
+
+/* 表单文本域 */
+.form-textarea {
+  padding: 20rpx;
+  background: #f8f9ff;
+  border-radius: 12rpx;
+  border: 2rpx solid #e0e0e0;
+  font-size: 28rpx;
+  color: #333;
+  min-height: 200rpx;
+  transition: all 0.3s ease;
+}
+
+.form-textarea:focus {
+  border-color: #6c5ce7;
+  background: #ffffff;
+}
+
+/* 心情选择器容器 */
+.mood-selector {
+  display: flex;
+  gap: 20rpx;
+  flex-wrap: wrap;
+}
+
+/* 心情选项 */
+.mood-option {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 8rpx;
+  padding: 20rpx;
+  border-radius: 16rpx;
+  background: #f8f9ff;
+  border: 2rpx solid #e0e0e0;
+  transition: all 0.3s ease;
+  flex: 1;
+  min-width: 120rpx;
+}
+
+/* 选中的心情选项 */
+.mood-option.active {
+  background: #6c5ce7;
+  border-color: #6c5ce7;
+  transform: scale(1.05);
+}
+
+.mood-option.active .mood-label {
+  color: #ffffff;
+}
+
+/* 心情表情 */
+.mood-emoji {
+  font-size: 40rpx;
+}
+
+/* 心情标签 */
+.mood-label {
+  font-size: 24rpx;
+  color: #666;
+  font-weight: 500;
+}
+
+/* 编辑器底部按钮区域 */
+.editor-footer {
+  display: flex;
+  gap: 20rpx;
+  padding: 30rpx;
+  border-top: 2rpx solid #f5f5f5;
+}
+
+/* 编辑器按钮 */
+.editor-btn {
+  flex: 1;
+  height: 80rpx;
+  border-radius: 12rpx;
+  font-size: 28rpx;
+  font-weight: 600;
+  border: none;
+  transition: all 0.3s ease;
+}
+
+/* 取消按钮 */
+.editor-btn.cancel {
+  background: #f5f5f5;
+  color: #666;
+}
+
+/* 保存按钮 */
+.editor-btn.save {
+  background: #6c5ce7;
+  color: #ffffff;
+}
+
+/* 禁用状态按钮 */
+.editor-btn.disabled {
+  background: #e0e0e0;
+  color: #999;
+}
+
+/* 按钮点击效果 */
+.editor-btn:active:not(.disabled) {
+  transform: scale(0.98);
+}
+
+/* ============================================================================
+   6. 交互动画和过渡效果
+   包含弹窗动画、按钮交互效果等
+   ============================================================================ */
+/* 淡入动画 */
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+/* 上滑动画 */
+@keyframes slideUp {
+  from {
+    transform: translateY(100%);
+  }
+  to {
+    transform: translateY(0);
+  }
+}
+
+/* ============================================================================
+   7. 响应式适配和主题变量
+   针对不同屏幕尺寸的样式适配
+   ============================================================================ */
+@media (max-width: 375px) {
+  .month-card {
+    margin: 0 20rpx;
+    padding: 30rpx;
+  }
+  
+  .card-day {
+    font-size: 60rpx;
+  }
+  
+  .calendar-day {
+    width: 70rpx;
+    height: 70rpx;
+  }
+  
+  .diary-item {
+    padding: 20rpx;
+  }
+}
+
+@media (min-width: 768px) {
+  .diary-container {
+    max-width: 750rpx;
+    margin: 0 auto;
+  }
+  
+  .month-card {
+    margin: 0 40rpx;
+  }
+  
+  .calendar-section,
+  .diary-list-section {
+    margin: 40rpx;
+  }
+}

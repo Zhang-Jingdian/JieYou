@@ -1,0 +1,154 @@
+<!--
+============================================================================
+文章详情页模板文件
+解忧百宝箱小程序 - 文章详情展示页面
+
+页面结构：
+1. 固定顶部作者信息栏 - 头像、昵称、关注按钮
+2. 文章内容区域 - 图片轮播、标题、内容、标签
+3. 评论区域 - 评论列表、评论交互
+4. 底部操作栏 - 评论输入、点赞、收藏
+
+@author Zhang Jingdian
+@date 2025-09-13
+@version 1.0.0
+============================================================================
+-->
+<!--文章详情页-->
+<view class="detail-container">
+  <!-- 固定顶部作者信息栏 -->
+  <view class="fixed-author-header">
+    <view class="author-info">
+      <image class="author-avatar" src="{{post.user.avatar || '/images/default-avatar.svg'}}" mode="aspectFill"></image>
+      <view class="author-details">
+        <view class="author-name">{{post.user.name || post.author || '匿名用户'}}</view>
+        <view class="post-time-header">{{post.createTime}}</view>
+      </view>
+    </view>
+    <!-- 关注功能正在开发中 -->
+    <view class="follow-btn disabled">
+      <text class="developing">开发中</text>
+    </view>
+  </view>
+  
+  <!-- 文章内容 -->
+  <scroll-view class="detail-content" scroll-y="true">
+    <!-- 图片轮播 -->
+    <view class="post-swiper-container" wx:if="{{post.images && post.images.length > 0}}">
+      <swiper class="post-swiper" 
+              indicator-dots="{{post.images.length > 1}}" 
+              indicator-color="rgba(255,255,255,0.5)"
+              indicator-active-color="#ffffff"
+              autoplay="{{false}}"
+              circular="{{true}}"
+              bindchange="onSwiperChange">
+        <swiper-item wx:for="{{post.images}}" wx:key="index">
+          <image 
+            class="swiper-image" 
+            src="{{item}}" 
+            mode="aspectFill"
+            bindtap="previewImage"
+            data-urls="{{post.images}}"
+            data-current="{{item}}"
+          ></image>
+        </swiper-item>
+      </swiper>
+    </view>
+
+    <!-- 内容区域 -->
+    <view class="post-info">
+      <!-- 文章标题 -->
+      <view class="post-title">{{post.title}}</view>
+      
+      <!-- 文章内容 -->
+      <view class="post-content">{{post.content}}</view>
+      
+      <!-- 标签功能正在开发中，暂时隐藏 -->
+      
+      <!-- 发表时间 -->
+      <view class="post-time">{{post.createTime}}</view>
+    </view>
+
+
+
+    <!-- 评论区 -->
+    <view class="comments-section">
+      <view class="comments-header">
+        <text class="comments-title">评论 ({{comments.length}})</text>
+      </view>
+      
+      <view class="comment-item" wx:for="{{comments}}" wx:key="id">
+        <image class="comment-avatar" src="{{item.user.avatar || '/images/default-avatar.svg'}}" mode="aspectFill"></image>
+        <view class="comment-content">
+          <view class="comment-user">{{item.user.name}}</view>
+          <view class="comment-text">{{item.content}}</view>
+          <view class="comment-actions">
+            <view class="comment-time">{{item.createTime}}</view>
+            <view class="comment-reply" bindtap="showReplyInput" data-id="{{item.id}}" data-user="{{item.user.name}}">
+              <text class="reply-text">回复</text>
+            </view>
+          </view>
+          
+          <!-- 楼中楼回复列表 -->
+          <view class="reply-list" wx:if="{{item.replies && item.replies.length > 0}}">
+            <view class="reply-item" wx:for="{{item.replies}}" wx:for-item="reply" wx:key="id">
+              <image class="reply-avatar" src="{{reply.user.avatar || '/images/default-avatar.svg'}}" mode="aspectFill"></image>
+              <view class="reply-content">
+                <view class="reply-user">
+                  <text class="reply-username">{{reply.user.name}}</text>
+                  <text class="reply-to" wx:if="{{reply.replyTo}}">回复 {{reply.replyTo}}</text>
+                </view>
+                <view class="reply-text">{{reply.content}}</view>
+                <view class="reply-actions">
+                  <view class="reply-time">{{reply.createTime}}</view>
+                  <view class="reply-reply" bindtap="showReplyInput" data-id="{{item.id}}" data-reply-id="{{reply.id}}" data-user="{{reply.user.name}}">
+                    <text class="reply-text">回复</text>
+                  </view>
+                </view>
+              </view>
+            </view>
+          </view>
+        </view>
+        <view class="comment-like" bindtap="toggleCommentLike" data-id="{{item.id}}" hover-class="none">
+          <image class="like-icon {{item.isLiked ? 'liked' : ''}}" 
+                 src="{{item.isLiked ? '/images/index/stat-active.svg' : '/images/index/stat.svg'}}" 
+                 mode="aspectFit"></image>
+          <text class="like-count">{{item.likes || 0}}</text>
+        </view>
+      </view>
+
+      <!-- 暂无评论 -->
+      <view class="no-comments" wx:if="{{comments.length === 0}}">
+        <text class="no-comments-text">暂无评论，快来抢沙发吧~</text>
+      </view>
+    </view>
+  </scroll-view>
+  
+  <!-- 底部固定评论输入框 -->
+  <view class="bottom-input-container">
+    <view class="bottom-input-bar">
+      <view class="comment-input-wrapper">
+        <input class="comment-input" 
+               placeholder="说点什么..."
+               value="{{commentText}}"
+               bindinput="onCommentInput"
+               bindconfirm="submitComment"
+               confirm-type="send" />
+      </view>
+      <view class="action-buttons">
+        <view class="action-btn like-btn horizontal" bindtap="toggleLike" hover-class="none">
+          <image class="action-icon {{post.isLiked ? 'liked' : ''}}" 
+                 src="{{post.isLiked ? '/images/index/stat-active.svg' : '/images/index/stat.svg'}}" 
+                 mode="aspectFit"></image>
+          <text class="action-count">{{post.likeCount || post.likes || 0}}</text>
+        </view>
+        <view class="action-btn collect-btn horizontal" bindtap="toggleCollect">
+          <image class="action-icon {{post.isCollected ? 'collected' : ''}}" 
+                 src="{{post.isCollected ? '/images/index/collect-filled.svg' : '/images/index/collect.svg'}}" 
+                 mode="aspectFit"></image>
+          <text class="action-count">{{post.collects || 0}}</text>
+        </view>
+      </view>
+    </view>
+  </view>
+</view>

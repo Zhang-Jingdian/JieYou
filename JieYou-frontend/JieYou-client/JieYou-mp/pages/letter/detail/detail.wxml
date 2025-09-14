@@ -1,0 +1,89 @@
+<!--书信详情页面-->
+<view class="detail-container">
+  <!-- 顶部导航 -->
+  <view class="detail-header">
+    <view class="back-btn" bindtap="goBack">
+      <image src="/images/common/back-icon.svg" class="back-icon"></image>
+    </view>
+    <text class="detail-title">书信详情</text>
+    <view class="header-actions">
+      <view class="action-btn" wx:if="{{letter.status === '已回'}}" bindtap="replyLetter">
+        <image src="/images/letter/reply-icon.svg" class="action-icon"></image>
+      </view>
+    </view>
+  </view>
+
+  <!-- 书信信息 -->
+  <view class="letter-info">
+    <view class="letter-number">过客·{{letter.id.toString().padStart(3, '0')}}</view>
+    <view class="letter-status status-{{getStatusClass(letter.status)}}">{{getStatusText(letter.status)}}</view>
+    <view class="letter-date">{{formatDate(letter.created_at)}}</view>
+  </view>
+
+  <!-- 用户书信内容 -->
+  <view class="letter-section user-letter">
+    <view class="section-header">
+      <view class="sender-info">
+        <view class="sender-avatar">
+          <image src="/images/letter/user-avatar.svg" class="avatar-image"></image>
+        </view>
+        <view class="sender-details">
+          <text class="sender-name">陌生的过客</text>
+          <text class="send-time">{{formatDate(letter.created_at)}}</text>
+        </view>
+      </view>
+    </view>
+    <view class="letter-content">
+      <view class="greeting">亲爱的过客朋友：</view>
+      <text class="content-text">{{letter.user_content}}</text>
+      <view class="signature">
+        <text class="signature-text">陌生的过客</text>
+        <text class="signature-date">{{formatDate(letter.created_at)}}</text>
+      </view>
+    </view>
+  </view>
+
+  <!-- 咨询师回复 -->
+  <view class="letter-section consultant-letter" wx:if="{{letter.consultant_content && letter.status === '已回'}}">
+    <view class="section-header">
+      <view class="sender-info">
+        <view class="sender-avatar consultant-avatar">
+          <image src="/images/letter/consultant-avatar.svg" class="avatar-image"></image>
+        </view>
+        <view class="sender-details">
+          <text class="sender-name">解忧邮局咨询师</text>
+          <text class="send-time">{{formatDate(letter.updated_at)}}</text>
+        </view>
+      </view>
+    </view>
+    <view class="letter-content consultant-content">
+      <view class="greeting">亲爱的朋友：</view>
+      <text class="content-text">{{letter.consultant_content}}</text>
+      <view class="signature">
+        <text class="signature-text">解忧邮局咨询师</text>
+        <text class="signature-date">{{formatDate(letter.updated_at)}}</text>
+      </view>
+    </view>
+  </view>
+
+  <!-- 等待回复状态 -->
+  <view class="waiting-reply" wx:if="{{letter.status === '未回'}}">
+    <view class="waiting-icon">
+      <image src="/images/letter/waiting-icon.svg" class="waiting-image"></image>
+    </view>
+    <text class="waiting-text">咨询师正在认真阅读您的来信...</text>
+    <text class="waiting-tip">通常会在24小时内回复</text>
+  </view>
+
+  <!-- 底部操作 -->
+  <view class="bottom-actions" wx:if="{{letter.status === '已回'}}">
+    <button class="action-button secondary" bindtap="saveLetter">
+      <image src="/images/letter/save-icon.svg" class="button-icon"></image>
+      <text>保存书信</text>
+    </button>
+    <button class="action-button primary" bindtap="replyLetter">
+      <image src="/images/letter/reply-icon.svg" class="button-icon"></image>
+      <text>回复咨询师</text>
+    </button>
+  </view>
+</view>
