@@ -11,7 +11,8 @@
     "pages/letter/letter",
     "pages/letter/detail/detail",
     "pages/test/test",
-    "pages/profile/profile"
+    "pages/profile/profile",
+    "pages/apitest/apitest"
   ],
   "window": {
     "navigationBarTextStyle": "black",

@@ -30,6 +30,7 @@
  * @version 1.1.0 - 数据结构优化版本
  * ============================================================================
  */
+const { diaryApi, dataService } = require('../../utils/apiService.js');
 Page({
   data: {
     currentYear: new Date().getFullYear(),
@@ -50,8 +51,9 @@ Page({
    * 生命周期函数--监听页面显示
    */
   onShow() {
-    this.loadDiaries();
-    this.updateMonthCards();
+    console.log('日记页面显示，开始加载数据');
+    // 页面显示时不使用缓存，确保数据是最新的
+    this.loadDiaries(false);
   },
   
   /**
@@ -165,10 +167,10 @@ Page({
    * @description 切换到上一年并重新加载数据
    */
   prevYear() {
-    const currentYear = this.data.currentYear - 1;
-    this.setData({ currentYear });
-    this.loadDiaries();
-    this.updateMonthCards();
+    const newYear = this.data.currentYear - 1;
+    this.setData({ currentYear: newYear });
+    this.initializeMonthCards();
+    this.loadDiaries(); // 重新加载对应年份的日记数据
   },
   
   /**
@@ -176,51 +178,77 @@ Page({
    * @description 切换到下一年并重新加载数据
    */
   nextYear() {
-    const currentYear = this.data.currentYear + 1;
-    this.setData({ currentYear });
-    this.loadDiaries();
-    this.updateMonthCards();
+    const newYear = this.data.currentYear + 1;
+    this.setData({ currentYear: newYear });
+    this.initializeMonthCards();
+    this.loadDiaries(); // 重新加载对应年份的日记数据
   },
 
   /**
-   * 加载日记数据
-   * 业务逻辑说明：
-   * 1. 从本地存储或服务器获取日记数据
-   * 2. 数据结构符合数据库规范，使用下划线命名
+   * 加载日记数据 - 数据结构优化版本
+   * 从服务器获取用户的日记数据，并更新页面显示
+   * 
+   * 优化特性：
+   * 1. 使用智能缓存减少网络请求
+   * 2. 批量数据处理提升性能
    * 3. 更新页面数据并刷新月份卡片统计
    * 
+   * @param {boolean} useCache 是否使用缓存，默认为true
    * @description 加载用户的日记数据，更新月份卡片的日记数量统计
    */
-  loadDiaries() {
-    // 模拟数据，符合数据库结构规范
-    const mockData = [
-      {
-        diary_id: 1,
-        user_id: 1001,
-        title: '这是一篇日记',
-        content: '今天天气很好，心情也不错。记录一下今天发生的有趣事情...',
-        mood_score: 8,
-        status: 'saved',
-        created_at: '2025-01-11T14:30:00.000Z',
-        updated_at: '2025-01-11T14:30:00.000Z'
-      },
-      {
-        diary_id: 2,
-        user_id: 1001,
-        title: '工作总结',
-        content: '今天完成了项目的重要功能，虽然遇到了一些困难，但最终都解决了...',
-        mood_score: 6,
-        status: 'saved',
-        created_at: '2025-01-10T20:15:00.000Z',
-        updated_at: '2025-01-10T20:15:00.000Z'
+  async loadDiaries(useCache = true) {
+    try {
+      console.log('开始加载日记数据，当前年份:', this.data.currentYear);
+      
+      // 构建查询参数，获取当前年份的日记数据
+      const params = {
+        startDate: `${this.data.currentYear}-01-01`,
+        endDate: `${this.data.currentYear}-12-31`,
+        limit: 1000 // 获取足够多的数据用于统计
+      };
+      
+      console.log('请求参数:', params);
+      
+      // 使用数据服务获取日记列表，根据useCache参数决定是否使用缓存
+      const result = await dataService.getDiaryList(params, useCache);
+      console.log('dataService.getDiaryList返回结果:', result);
+      
+      console.log('API返回的日记数据:', result);
+      
+      // 处理后端返回的PageResult格式数据
+      let diaryList = [];
+      if (result && result.records) {
+        diaryList = result.records;
+      } else if (result && result.list) {
+        diaryList = result.list;
+      } else if (Array.isArray(result)) {
+        diaryList = result;
       }
-    ];
-    
-    this.setData({
-      diaryList: mockData
-    });
-    
-    this.updateMonthCards();
+      
+      console.log('处理后的日记列表:', diaryList);
+      
+      // 更新页面数据
+      this.setData({
+        diaryList: diaryList
+      });
+      
+      // 更新月份卡片统计
+      this.updateMonthCards();
+      
+    } catch (error) {
+      console.error('加载日记数据失败:', error);
+      wx.showToast({
+        title: '加载日记失败',
+        icon: 'none'
+      });
+      
+      // 设置空数据，避免页面异常
+      this.setData({
+        diaryList: []
+      });
+      
+      this.updateMonthCards();
+    }
   },
   
   /**
@@ -250,13 +278,34 @@ Page({
   updateMonthCards() {
     const { monthCards, diaryList = [], currentYear } = this.data;
     
+    console.log('updateMonthCards - 开始更新月份卡片，日记总数:', diaryList.length);
+    
     const updatedCards = monthCards.map(card => {
-      const monthStr = `${currentYear}-${String(card.month).padStart(2, '0')}`;
       const monthDiaries = diaryList.filter(diary => {
-        const diaryDate = new Date(diary.created_at);
-        const diaryMonthStr = `${diaryDate.getFullYear()}-${String(diaryDate.getMonth() + 1).padStart(2, '0')}`;
-        return diaryMonthStr === monthStr;
+        // 处理不同的日期字段名称
+        const dateField = diary.createdAt || diary.createAt;
+        if (!dateField) return false;
+        
+        // 修复iOS日期格式兼容性问题
+        let diaryDate;
+        if (typeof dateField === 'string' && dateField.includes(' ')) {
+          // 将 "YYYY-MM-DD HH:mm" 格式转换为 "YYYY/MM/DD HH:mm:ss"
+          const formattedDate = dateField.replace(/-/g, '/') + ':00';
+          diaryDate = new Date(formattedDate);
+        } else {
+          diaryDate = new Date(dateField);
+        }
+        
+        // 直接比较年份和月份数字
+        const diaryYear = diaryDate.getFullYear();
+        const diaryMonth = diaryDate.getMonth() + 1; // getMonth()返回0-11，需要+1
+        
+        return diaryYear === currentYear && diaryMonth === card.month;
       });
+      
+      if (monthDiaries.length > 0) {
+        console.log(`月份 ${card.month} 找到 ${monthDiaries.length} 篇日记`);
+      }
       
       return {
         ...card,
@@ -265,6 +314,7 @@ Page({
       };
     });
     
+    console.log('updateMonthCards - 更新完成');
     this.setData({ monthCards: updatedCards });
   }
 });

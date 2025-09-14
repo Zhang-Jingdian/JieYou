@@ -1,0 +1,17 @@
+<!--pages/apitest/apitest.wxml-->
+<view class="container">
+  <view class="header">
+    <text class="title">API测试页面</text>
+  </view>
+  
+  <view class="button-group">
+    <button class="test-btn" bindtap="testLogin">测试登录</button>
+    <button class="test-btn" bindtap="testGetDiaries">测试获取日记列表</button>
+    <button class="test-btn" bindtap="testDirectApi">测试直接API调用</button>
+  </view>
+  
+  <view class="result-area">
+    <text class="result-title">测试结果：</text>
+    <text class="result-text">{{result}}</text>
+  </view>
+</view>

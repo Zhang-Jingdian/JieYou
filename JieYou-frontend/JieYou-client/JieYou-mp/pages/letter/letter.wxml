@@ -71,7 +71,7 @@
           </view>
         </view>
         <view class="letter-content-preview">{{item.user_content.substring(0, 50)}}{{item.user_content.length > 50 ? '...' : ''}}</view>
-        <view class="letter-date">{{formatDate(item.created_at)}}</view>
+        <view class="letter-date">{{formatDate(item.createdAt)}}</view>
         <view class="status-indicator" wx:if="{{item.status === '已回'}}">
           <text class="reply-tag">有回信</text>
         </view>
@@ -96,7 +96,7 @@
           </view>
         </view>
         <view class="letter-content-preview">{{item.consultant_content.substring(0, 50)}}{{item.consultant_content.length > 50 ? '...' : ''}}</view>
-        <view class="letter-date">{{formatDate(item.updated_at)}}</view>
+        <view class="letter-date">{{formatDate(item.updatedAt)}}</view>
       </view>
     </view>
   </view>

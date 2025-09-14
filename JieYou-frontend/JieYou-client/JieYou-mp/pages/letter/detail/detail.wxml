@@ -17,7 +17,7 @@
   <view class="letter-info">
     <view class="letter-number">过客·{{letter.id.toString().padStart(3, '0')}}</view>
     <view class="letter-status status-{{getStatusClass(letter.status)}}">{{getStatusText(letter.status)}}</view>
-    <view class="letter-date">{{formatDate(letter.created_at)}}</view>
+    <view class="letter-date">{{formatDate(letter.createdAt)}}</view>
   </view>
 
   <!-- 用户书信内容 -->
@@ -29,7 +29,7 @@
         </view>
         <view class="sender-details">
           <text class="sender-name">陌生的过客</text>
-          <text class="send-time">{{formatDate(letter.created_at)}}</text>
+          <text class="send-time">{{formatDate(letter.createdAt)}}</text>
         </view>
       </view>
     </view>
@@ -38,7 +38,7 @@
       <text class="content-text">{{letter.user_content}}</text>
       <view class="signature">
         <text class="signature-text">陌生的过客</text>
-        <text class="signature-date">{{formatDate(letter.created_at)}}</text>
+        <text class="signature-date">{{formatDate(letter.createdAt)}}</text>
       </view>
     </view>
   </view>
@@ -52,7 +52,7 @@
         </view>
         <view class="sender-details">
           <text class="sender-name">解忧邮局咨询师</text>
-          <text class="send-time">{{formatDate(letter.updated_at)}}</text>
+          <text class="send-time">{{formatDate(letter.updatedAt)}}</text>
         </view>
       </view>
     </view>
@@ -61,7 +61,7 @@
       <text class="content-text">{{letter.consultant_content}}</text>
       <view class="signature">
         <text class="signature-text">解忧邮局咨询师</text>
-        <text class="signature-date">{{formatDate(letter.updated_at)}}</text>
+        <text class="signature-date">{{formatDate(letter.updatedAt)}}</text>
       </view>
     </view>
   </view>

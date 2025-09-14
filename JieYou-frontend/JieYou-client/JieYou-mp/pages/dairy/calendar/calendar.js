@@ -31,6 +31,23 @@
  * @version 1.1.0 - 数据结构优化版本
  * ============================================================================
  */
+
+// 引入API服务
+const { diaryApi, dataService } = require('../../../utils/apiService.js');
+
+// iOS兼容的日期解析函数
+function parseDate(dateString) {
+  if (!dateString) return new Date();
+  
+  if (typeof dateString === 'string' && dateString.includes(' ')) {
+    // 将 "YYYY-MM-DD HH:mm" 格式转换为 "YYYY/MM/DD HH:mm:ss"
+    const formattedDate = dateString.replace(/-/g, '/') + ':00';
+    return new Date(formattedDate);
+  }
+  
+  return new Date(dateString);
+}
+
 Page({
   /**
    * ========================================================================
@@ -262,6 +279,16 @@ Page({
   },
 
   /**
+   * 获取指定年月的实际天数
+   * @param {number} year 年份
+   * @param {number} month 月份（1-12）
+   * @returns {number} 该月的实际天数
+   */
+  getDaysInMonth(year, month) {
+    return new Date(year, month, 0).getDate();
+  },
+
+  /**
    * ========================================================================
    * 日记数据加载和过滤处理 - 数据管理核心
    * 
@@ -287,19 +314,58 @@ Page({
    * dateMap: 日期到日记的快速映射
    * ========================================================================
    */
-  loadDiaryData() {
-    const diaryData = wx.getStorageSync('diaryData') || [];
+  async loadDiaryData(useCache = true) {
+    try {
+      // 获取当前月份的实际天数，避免无效日期
+      const daysInMonth = this.getDaysInMonth(this.data.currentYear, this.data.currentMonth);
+      
+      // 构建查询参数，获取当前月份的日记数据
+      const params = {
+        start_date: `${this.data.currentYear}-${String(this.data.currentMonth).padStart(2, '0')}-01`,
+        end_date: `${this.data.currentYear}-${String(this.data.currentMonth).padStart(2, '0')}-${String(daysInMonth).padStart(2, '0')}`,
+        limit: 100 // 获取足够多的数据
+      };
+      
+      console.log('calendar页面加载日记数据，查询参数:', params);
+      
+      // 使用数据服务获取日记列表，根据参数决定是否使用缓存
+      const result = useCache ? await dataService.getDiaryList(params) : await diaryApi.getDiaryList(params);
+      console.log('calendar页面获取到的日记数据:', result);
+      const diaryData = result.records || [];
+      
+      // 按创建时间倒序排序
+      diaryData.sort((a, b) => {
+        const dateTimeA = parseDate(a.createdAt);
+        const dateTimeB = parseDate(b.createdAt);
+        return dateTimeB - dateTimeA;
+      });
+      
+      console.log('calendar页面处理后的日记数据:', diaryData);
     
-    // 按创建时间倒序排序
-    diaryData.sort((a, b) => {
-      const dateTimeA = new Date(a.created_at);
-      const dateTimeB = new Date(b.created_at);
-      return dateTimeB - dateTimeA;
-    });
+    // 检查第一条日记的数据结构
+    if (diaryData.length > 0) {
+      console.log('calendar页面第一条日记数据结构:', diaryData[0]);
+      console.log('calendar页面第一条日记的所有字段:', Object.keys(diaryData[0]));
+    }
     
-    this.setData({ diaryData });
-    this.updateCalendarWithDiaries();
-    this.filterDiaries();
+    // 不再使用本地存储，直接使用API获取数据
+      
+      this.setData({ diaryData });
+      this.updateCalendarWithDiaries();
+      this.filterDiaries();
+      
+    } catch (error) {
+      console.error('加载日记数据失败:', error);
+      wx.showToast({
+        title: '加载日记失败',
+        icon: 'none'
+      });
+      
+      // 设置空数据，避免页面异常
+      this.setData({ diaryData: [] });
+      this.updateCalendarWithDiaries();
+      this.filterDiaries();
+    }
   },
 
   /**
@@ -313,7 +379,7 @@ Page({
       return week.map(day => {
         if (day.date) {
           const dayDiaries = diaryData.filter(diary => {
-            const diaryDate = new Date(diary.created_at);
+            const diaryDate = parseDate(diary.createdAt);
             const diaryDateStr = this.formatDate(diaryDate);
             return diaryDateStr === day.date;
           });
@@ -337,10 +403,16 @@ Page({
   filterDiaries() {
     let filteredDiaries = [];
     
+    console.log('calendar页面开始过滤日记，当前年月:', this.data.currentYear, this.data.currentMonth);
+    console.log('calendar页面原始日记数据:', this.data.diaryData);
+      if (this.data.diaryData.length > 0) {
+        console.log('calendar页面第一条日记数据结构:', this.data.diaryData[0]);
+      }
+    
     if (this.data.selectedDate) {
       // 显示选中日期的日记
       filteredDiaries = this.data.diaryData.filter(diary => {
-        const diaryDate = new Date(diary.created_at);
+          const diaryDate = parseDate(diary.createdAt);
         const diaryDateStr = this.formatDate(diaryDate);
         return diaryDateStr === this.data.selectedDate;
       });
@@ -349,7 +421,8 @@ Page({
       const year = this.data.currentYear;
       const month = this.data.currentMonth;
       filteredDiaries = this.data.diaryData.filter(diary => {
-        const diaryDate = new Date(diary.created_at);
+        const diaryDate = parseDate(diary.createdAt);
+      console.log('calendar页面日记日期解析:', diary.createdAt, '解析结果:', diaryDate, '年月:', diaryDate.getFullYear(), diaryDate.getMonth() + 1);
         return diaryDate.getFullYear() === year && 
                diaryDate.getMonth() + 1 === month;
       });
@@ -357,11 +430,13 @@ Page({
     
     // 处理心情数据，添加emoji和text
     filteredDiaries = filteredDiaries.map(diary => {
-      const moodScore = diary.mood_score || 5;
+      // 确保moodScore是数字类型
+      const moodScore = parseInt(diary.moodScore) || 5;
       const moodOption = this.data.moodOptions.find(option => option.score === moodScore) || this.data.moodOptions[4];
+      console.log('日记心情处理:', diary.diaryId, 'moodScore:', diary.moodScore, '转换后:', moodScore, 'moodOption:', moodOption);
       
       // 格式化时间显示 - 只显示月日
-      const diaryDate = new Date(diary.created_at);
+      const diaryDate = parseDate(diary.createdAt);
       const timeStr = `${(diaryDate.getMonth() + 1).toString().padStart(2, '0')}-${diaryDate.getDate().toString().padStart(2, '0')}`;
       
       // 根据emoji设置mood类名
@@ -377,9 +452,11 @@ Page({
         moodClass = 'mood-excited';
       }
       
+      console.log('心情样式类名:', emoji, '->', moodClass);
+      
       return {
         ...diary,
-        id: diary.diary_id, // 添加id字段映射
+        diaryId: diary.diaryId, // 使用标准diaryId字段
         moodEmoji: moodOption.emoji,
         moodText: moodOption.label,
         moodClass: moodClass,
@@ -387,6 +464,7 @@ Page({
       };
     });
     
+    console.log('calendar页面过滤后的日记数据:', filteredDiaries);
     this.setData({ filteredDiaries });
   },
 
@@ -477,8 +555,8 @@ Page({
    * @description 加载现有日记数据到编辑器
    */
   editDiary(e) {
-    const id = e.currentTarget.dataset.id;
-    const diary = this.data.diaryData.find(item => item.id === id);
+    const diaryId = e.currentTarget.dataset.diaryId;
+    const diary = this.data.diaryData.find(item => item.diaryId === diaryId);
     
     if (diary) {
       const title = diary.title || '';
@@ -488,7 +566,7 @@ Page({
       
       // 计算样式类
       let titleCharClass = '';
-      if (titleLength > 80) {
+      if (titleLength > 16) {
         titleCharClass = 'warning';
       }
       
@@ -515,11 +593,11 @@ Page({
   /**
    * 删除日记
    * @param {Object} e 事件对象，包含日记ID
-   * @description 删除指定日记并更新存储和界面
+   * @description 删除指定日记并更新界面
    */
-  deleteDiary(e) {
-    const id = e.currentTarget.dataset.id;
-    const diary = this.data.diaryData.find(item => item.diary_id === parseInt(id));
+  async deleteDiary(e) {
+    const index = parseInt(e.currentTarget.dataset.diaryId);
+    const diary = this.data.diaryData[index];
     
     if (!diary) return;
     
@@ -528,20 +606,37 @@ Page({
       content: `确定要删除日记"${diary.title || '无标题'}"吗？`,
       confirmText: '删除',
       confirmColor: '#ff4757',
-      success: (res) => {
+      success: async (res) => {
         if (res.confirm) {
-          const diaryData = wx.getStorageSync('diaryData') || [];
-          const filteredData = diaryData.filter(diary => diary.diary_id !== parseInt(id));
-          
-          wx.setStorageSync('diaryData', filteredData);
-          
-          // 重新加载数据
-          this.loadDiaryData();
-          
-          wx.showToast({
-            title: '删除成功',
-            icon: 'success'
-          });
+          try {
+            // 使用API删除日记
+            await diaryApi.deleteDiary(diary.diaryId);
+            
+            // 清除缓存，确保获取最新数据
+            dataService.clearAllCache();
+            
+            // 立即从本地数据中移除已删除的日记，实现即时更新
+            const updatedDiaryData = this.data.diaryData.filter(item => item.diaryId !== diary.diaryId);
+            this.setData({ diaryData: updatedDiaryData });
+            
+            // 更新日历和过滤后的日记列表
+            this.updateCalendarWithDiaries();
+            this.filterDiaries();
+            
+            // 异步刷新完整数据（确保数据一致性），不使用缓存
+            this.loadDiaryData(false);
+            
+            wx.showToast({
+              title: '删除成功',
+              icon: 'success'
+            });
+          } catch (error) {
+            console.error('删除日记失败:', error);
+            wx.showToast({
+              title: '删除失败',
+              icon: 'error'
+            });
+          }
         }
       }
     });
@@ -553,9 +648,11 @@ Page({
    * @description 跳转到日记详情页面
    */
   viewDiary(e) {
-    const id = e.currentTarget.dataset.id;
+    const diaryId = e.currentTarget.dataset.diaryId;
+    console.log('viewDiary - 传递的ID:', diaryId);
+    console.log('viewDiary - 当前日记数据:', this.data.filteredDiaries);
     wx.navigateTo({
-      url: `/pages/dairy/calendar/detail/detail?id=${id}`
+      url: `/pages/dairy/calendar/detail/detail?diaryId=${diaryId}`
     });
   },
 
@@ -688,30 +785,51 @@ Page({
    * @description 显示删除确认对话框
    */
   confirmDelete(e) {
-    const id = e.currentTarget.dataset.id;
-    const diary = this.data.diaryData.find(item => item.diary_id === parseInt(id));
+    const diaryId = e.currentTarget.dataset.diaryId;
+    console.log('confirmDelete被调用，diaryId:', diaryId, 'diaryData:', this.data.diaryData);
+    const diary = this.data.diaryData.find(item => item.diaryId === parseInt(diaryId));
     
-    if (!diary) return;
+    if (!diary) {
+      console.log('未找到对应的日记，diaryId:', diaryId);
+      return;
+    }
     
     wx.showModal({
       title: '确认删除',
       content: `确定要删除日记"${diary.title || '无标题'}"吗？`,
       confirmText: '删除',
       confirmColor: '#ff4757',
-      success: (res) => {
+      success: async (res) => {
         if (res.confirm) {
-          const diaryData = wx.getStorageSync('diaryData') || [];
-          const filteredData = diaryData.filter(diary => diary.diary_id !== parseInt(id));
-          
-          wx.setStorageSync('diaryData', filteredData);
-          
-          // 重新加载数据
-          this.loadDiaryData();
-          
-          wx.showToast({
-            title: '删除成功',
-            icon: 'success'
-          });
+          try {
+            await diaryApi.deleteDiary(parseInt(diaryId));
+            
+            // 清除缓存，确保获取最新数据
+            dataService.clearAllCache();
+            
+            // 立即从本地数据中移除已删除的日记，实现即时更新
+            const updatedDiaryData = this.data.diaryData.filter(item => item.diaryId !== parseInt(diaryId));
+            this.setData({ diaryData: updatedDiaryData });
+            
+            // 更新日历和过滤后的日记列表
+            this.updateCalendarWithDiaries();
+            this.filterDiaries();
+            
+            // 异步刷新完整数据（确保数据一致性），不使用缓存
+            this.loadDiaryData(false);
+            
+            wx.showToast({
+              title: '删除成功',
+              icon: 'success'
+            });
+            
+          } catch (error) {
+            console.error('删除日记失败:', error);
+            wx.showToast({
+              title: '删除失败，请重试',
+              icon: 'none'
+            });
+          }
         }
       }
     });
@@ -736,9 +854,25 @@ Page({
     const title = e.detail.value || '';
     const titleLength = title.length;
     
+    // 限制标题长度为20个字符
+    if (titleLength > 20) {
+      const truncatedTitle = title.substring(0, 20);
+      this.setData({
+        'currentDiary.title': truncatedTitle,
+        titleLength: 20,
+        titleCharClass: 'error'
+      });
+      wx.showToast({
+        title: '标题不能超过20个字符',
+        icon: 'none',
+        duration: 1500
+      });
+      return;
+    }
+    
     // 动态设置标题字数统计样式
     let titleCharClass = '';
-    if (titleLength > 80) {
+    if (titleLength > 16) {
       titleCharClass = 'warning';
     }
     
@@ -747,15 +881,6 @@ Page({
       titleLength: titleLength,
       titleCharClass: titleCharClass
     });
-    
-    // 标题字数提示
-    if (titleLength > 80) {
-      wx.showToast({
-        title: '标题字数较多，建议精简',
-        icon: 'none',
-        duration: 1500
-      });
-    }
     
     this.checkCanSave();
   },
@@ -829,8 +954,11 @@ Page({
    * @description 验证日记内容是否完整，更新保存按钮状态
    */
   checkCanSave() {
-    const { date, content } = this.data.currentDiary;
-    const canSave = date && content && content.trim().length > 0;
+    const { date, title, content, mood } = this.data.currentDiary;
+    const canSave = date && 
+                   title && title.trim().length > 0 && 
+                   content && content.trim().length > 0 && 
+                   mood && mood >= 1 && mood <= 10;
     this.setData({ canSave });
   },
 
@@ -866,53 +994,78 @@ Page({
    * - 智能缓存管理
    * ========================================================================
    */
-  saveDiary() {
+  async saveDiary() {
     if (!this.data.canSave) return;
     
     const diary = { ...this.data.currentDiary };
-    const now = new Date();
     
-    // 更新存储
-    let diaryData = wx.getStorageSync('diaryData') || [];
-    
-    if (this.data.isEditing) {
-      // 编辑模式：更新现有日记
-      const index = diaryData.findIndex(item => item.diary_id === diary.diary_id);
-      if (index !== -1) {
-        diaryData[index] = {
-          ...diaryData[index],
-          title: diary.title,
-          content: diary.content,
-          mood_score: diary.mood,
-          status: 'saved',
-          updated_at: now.toISOString()
-        };
-      }
-    } else {
-      // 新建模式：添加新日记
-      const newDiary = {
-        diary_id: Date.now(),
-        user_id: 1001, // 模拟用户ID
-        title: diary.title,
-        content: diary.content,
-        mood_score: diary.mood,
-        status: 'saved',
-        created_at: now.toISOString(),
-        updated_at: now.toISOString()
-      };
-      diaryData.push(newDiary);
+    // 参数验证
+    if (!diary.title || diary.title.trim() === '') {
+      wx.showToast({
+        title: '请输入日记标题',
+        icon: 'none'
+      });
+      return;
     }
     
-    wx.setStorageSync('diaryData', diaryData);
+    if (!diary.content || diary.content.trim() === '') {
+      wx.showToast({
+        title: '请输入日记内容',
+        icon: 'none'
+      });
+      return;
+    }
     
-    // 刷新数据
-    this.loadDiaryData();
-    this.closeEditor();
+    if (!diary.mood || diary.mood < 1 || diary.mood > 10) {
+      wx.showToast({
+        title: '请选择有效的心情评分',
+        icon: 'none'
+      });
+      return;
+    }
     
-    wx.showToast({
-      title: this.data.isEditing ? '修改成功' : '保存成功',
-      icon: 'success'
-    });
+    try {
+      if (this.data.isEditing) {
+        // 编辑模式：更新现有日记（只允许修改内容）
+        const updateData = {
+          content: diary.content.trim()
+        };
+        
+        console.log('更新日记参数:', updateData);
+        await diaryApi.updateDiary(diary.diaryId, updateData);
+        
+      } else {
+        // 新建模式：创建新日记
+        const createData = {
+          title: diary.title.trim(),
+          content: diary.content.trim(),
+          moodScore: parseInt(diary.mood)
+        };
+        
+        console.log('创建日记参数:', createData);
+        await diaryApi.createDiary(createData);
+      }
+      
+      // 清除日记列表缓存，确保其他页面能获取到最新数据
+      const { dataService } = require('../../../utils/apiService.js');
+      dataService.clearAllCache();
+      
+      // 刷新数据
+      await this.loadDiaryData();
+      this.closeEditor();
+      
+      wx.showToast({
+        title: this.data.isEditing ? '修改成功' : '保存成功',
+        icon: 'success'
+      });
+      
+    } catch (error) {
+      console.error('保存日记失败:', error);
+      wx.showToast({
+        title: '保存失败，请重试',
+        icon: 'none'
+      });
+    }
   },
 
   /**

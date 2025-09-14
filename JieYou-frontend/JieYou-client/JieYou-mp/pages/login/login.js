@@ -237,7 +237,7 @@ Page({
       // 构建符合数据结构标准的登录信息对象
       const standardLoginInfo = {
         token: token,
-        user_id: user?.userId, // 修复字段映射，使用userId
+        userId: user?.userId, // 使用驼峰命名
         openid: user?.openid || '', // 微信唯一标识
         expiresIn: responseData.expires_in || LOGIN_CONFIG.EXPIRE_TIME,
         userProfile: {
@@ -267,7 +267,7 @@ Page({
       app.globalData.loginInfo = standardLoginInfo
       
       console.log('登录信息保存成功:', {
-        userId: standardLoginInfo.user_id,
+        userId: standardLoginInfo.userId,
         nickName: standardLoginInfo.userProfile.nickname,
         token: token ? '已保存' : '未获取到token',
         tokenLength: token ? token.length : 0

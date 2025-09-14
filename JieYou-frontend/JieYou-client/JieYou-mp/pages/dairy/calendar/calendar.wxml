@@ -70,7 +70,7 @@
         <view class="swipe-container">
           <!-- 删除按钮背景 -->
           <view class="delete-bg">
-            <view class="delete-btn" bindtap="confirmDelete" data-id="{{item.id}}" data-index="{{index}}">
+            <view class="delete-btn" bindtap="confirmDelete" data-diary-id="{{item.diaryId}}" data-index="{{index}}">
               <text class="delete-text">删除</text>
             </view>
           </view>
@@ -81,7 +81,7 @@
                 bindtouchmove="onTouchMove" 
                 bindtouchend="onTouchEnd"
                 bindtap="onCardTap"
-                data-id="{{item.id}}" 
+                data-diary-id="{{item.diaryId}}" 
                 data-index="{{index}}">
             <view class="diary-item">
               <view class="mood-indicator {{item.moodClass}}"></view>
@@ -135,9 +135,9 @@
       <view class="form-group">
         <view class="form-label-row">
           <text class="form-label">标题</text>
-          <text class="char-count {{titleCharClass}}">{{titleLength}}/100</text>
+          <text class="char-count {{titleCharClass}}">{{titleLength}}/20</text>
         </view>
-        <input class="form-input" placeholder="给这篇日记起个标题..." value="{{currentDiary.title}}" bindinput="onTitleInput" maxlength="100" />
+        <input class="form-input" placeholder="给这篇日记起个标题..." value="{{currentDiary.title}}" bindinput="onTitleInput" maxlength="20" />
       </view>
       
       <!-- 心情选择区域 -->

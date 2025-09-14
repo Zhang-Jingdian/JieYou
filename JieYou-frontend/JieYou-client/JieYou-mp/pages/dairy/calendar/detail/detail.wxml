@@ -37,10 +37,6 @@
           <text class="meta-label">创建时间</text>
           <text class="meta-value">{{diary.createdTime}}</text>
         </view>
-        <view class="meta-item" wx:if="{{diary.isEdited}}">
-          <text class="meta-label">修改时间</text>
-          <text class="meta-value">{{diary.updatedTime}}</text>
-        </view>
         <view class="meta-item">
           <text class="meta-label">当时心情</text>
           <view class="mood-display">

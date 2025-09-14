@@ -111,6 +111,41 @@ const emotionApi = {
 };
 
 /**
+ * 日记模块相关接口
+ */
+const diaryApi = {
+  // 创建日记
+  createDiary(data) {
+    return post('/diary', data);
+  },
+  
+  // 获取日记列表
+  getDiaryList(params = {}) {
+    return get('/diary/list', params);
+  },
+  
+  // 获取日记详情
+  getDiaryDetail(diaryId) {
+    return get(`/diary/${diaryId}`);
+  },
+  
+  // 更新日记
+  updateDiary(diaryId, data) {
+    return put(`/diary/${diaryId}`, data);
+  },
+  
+  // 删除日记
+  deleteDiary(diaryId) {
+    return del(`/diary/${diaryId}`);
+  },
+  
+  // 获取心情统计
+  getMoodStats(params = {}) {
+    return get('/diary/moodStats', params);
+  }
+};
+
+/**
  * 书信邮局相关接口
  */
 const letterApi = {
@@ -412,6 +447,21 @@ const dataService = {
     return dataManager.requestWithCache('testCategories', () => testApi.getTestCategories(), 30 * 60 * 1000); // 30分钟缓存
   },
   
+  // 获取日记列表（带缓存）
+  async getDiaryList(params = {}, useCache = true) {
+    const cacheKey = `diaryList_${JSON.stringify(params)}`;
+    if (useCache) {
+      return dataManager.requestWithCache(cacheKey, () => diaryApi.getDiaryList(params));
+    }
+    return diaryApi.getDiaryList(params);
+  },
+  
+  // 获取心情统计（带缓存）
+  async getMoodStats(params = {}) {
+    const cacheKey = `moodStats_${JSON.stringify(params)}`;
+    return dataManager.requestWithCache(cacheKey, () => diaryApi.getMoodStats(params), 10 * 60 * 1000); // 10分钟缓存
+  },
+  
   // 清除用户相关缓存
   clearUserCache() {
     dataManager.clearCache('userInfo');
@@ -426,6 +476,7 @@ const dataService = {
 module.exports = {
   userApi,
   emotionApi,
+  diaryApi,
   letterApi,
   treasureApi,
   testApi,

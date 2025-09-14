@@ -48,6 +48,9 @@
  * @version 1.1.0 - 数据可视化优化版本
  * ============================================================================
  */
+
+// 引入API服务
+const { diaryApi, dataService } = require('../../../utils/apiService.js');
 Page({
   /**
    * ========================================================================
@@ -279,13 +282,13 @@ Page({
    * 日记数据加载和统计分析器
    * 
    * 功能说明：
-   * 1. 从本地存储加载所有日记数据
+   * 1. 通过API加载所有日记数据
    * 2. 按年月维度进行数据分组统计
    * 3. 更新月份卡片的日记数量显示
    * 4. 计算并更新时间进度指示器
    * 
    * 算法流程：
-   * 数据读取 → 时间解析 → 分组统计 → 卡片更新 → UI渲染
+   * API调用 → 数据解析 → 分组统计 → 卡片更新 → UI渲染
    * 
    * 数据结构：
    * monthStats = {
@@ -304,36 +307,52 @@ Page({
    * - 默认值确保UI正常显示
    * ========================================================================
    */
-  loadDiaryData() {
-    const diaryData = wx.getStorageSync('diaryData') || [];
-    
-    // 统计每个月的日记数量
-    const monthStats = {};
-    diaryData.forEach(diary => {
-      const date = new Date(diary.created_at);
-      const year = date.getFullYear();
-      const month = date.getMonth() + 1;
-      const key = `${year}-${month}`;
+  async loadDiaryData() {
+    try {
+      // 通过API获取日记数据
+      const response = await diaryApi.getDiaryList();
+      const diaryData = response.data || [];
       
-      if (!monthStats[key]) {
-        monthStats[key] = 0;
-      }
-      monthStats[key]++;
-    });
-    
-    // 更新月份卡片的日记数量和进度信息
-    const updatedCards = this.data.monthCards.map(card => {
-      const key = `${this.data.currentYear}-${card.month + 1}`; // 修正月份索引
-      return {
+      // 统计每个月的日记数量
+      const monthStats = {};
+      diaryData.forEach(diary => {
+        const date = new Date(diary.createdAt); // 修正字段名
+        const year = date.getFullYear();
+        const month = date.getMonth() + 1;
+        const key = `${year}-${month}`;
+        
+        if (!monthStats[key]) {
+          monthStats[key] = 0;
+        }
+        monthStats[key]++;
+      });
+      
+      // 更新月份卡片的日记数量和进度信息
+      const updatedCards = this.data.monthCards.map(card => {
+        const key = `${this.data.currentYear}-${card.month + 1}`; // 修正月份索引
+        return {
+          ...card,
+          diaryCount: monthStats[key] || 0,
+          progress: this.calculateProgress(card.month)
+        };
+      });
+      
+      this.setData({
+        monthCards: updatedCards
+      });
+    } catch (error) {
+      console.error('加载日记数据失败:', error);
+      // 错误处理，显示默认数据
+      const updatedCards = this.data.monthCards.map(card => ({
         ...card,
-        diaryCount: monthStats[key] || 0,
+        diaryCount: 0,
         progress: this.calculateProgress(card.month)
-      };
-    });
-    
-    this.setData({
-      monthCards: updatedCards
-    });
+      }));
+      
+      this.setData({
+        monthCards: updatedCards
+      });
+    }
   },
 
   /**

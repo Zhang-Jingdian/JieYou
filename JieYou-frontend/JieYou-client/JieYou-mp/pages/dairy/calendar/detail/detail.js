@@ -15,6 +15,22 @@
  * ============================================================================
  */
 
+// 引入API服务
+const { diaryApi } = require('../../../../utils/apiService.js');
+
+// iOS兼容的日期解析函数
+function parseDate(dateString) {
+  if (!dateString) return new Date();
+  
+  if (typeof dateString === 'string' && dateString.includes(' ')) {
+    // 将 "YYYY-MM-DD HH:mm" 格式转换为 "YYYY/MM/DD HH:mm:ss"
+    const formattedDate = dateString.replace(/-/g, '/') + ':00';
+    return new Date(formattedDate);
+  }
+  
+  return new Date(dateString);
+}
+
 Page({
   /**
    * 页面数据
@@ -29,14 +45,14 @@ Page({
     isDirty: false, // 是否有脏数据
     moodOptions: [
       { score: 1, emoji: '😢', label: '很难过' },
-      { score: 2, emoji: '😔', label: '难过' },
-      { score: 3, emoji: '😕', label: '有点难过' },
-      { score: 4, emoji: '😐', label: '一般' },
-      { score: 5, emoji: '🙂', label: '还好' },
-      { score: 6, emoji: '😊', label: '开心' },
-      { score: 7, emoji: '😄', label: '很开心' },
-      { score: 8, emoji: '😆', label: '超开心' },
-      { score: 9, emoji: '🤩', label: '兴奋' },
+      { score: 2, emoji: '😞', label: '难过' },
+      { score: 3, emoji: '😐', label: '一般' },
+      { score: 4, emoji: '🙂', label: '还好' },
+      { score: 5, emoji: '😊', label: '开心' },
+      { score: 6, emoji: '😄', label: '很开心' },
+      { score: 7, emoji: '😆', label: '非常开心' },
+      { score: 8, emoji: '😍', label: '兴奋' },
+      { score: 9, emoji: '🤩', label: '超级开心' },
       { score: 10, emoji: '🥳', label: '狂欢' }
     ]
   },
@@ -45,7 +61,7 @@ Page({
    * 页面加载
    */
   onLoad(options) {
-    const diaryId = options.id;
+    const diaryId = options.diaryId;
     if (diaryId) {
       this.loadDiaryDetail(diaryId);
     } else {
@@ -90,36 +106,44 @@ Page({
   /**
    * 加载日记详情
    */
-  loadDiaryDetail(diaryId) {
-    const diaryData = wx.getStorageSync('diaryData') || [];
-    const diary = diaryData.find(item => item.diary_id === parseInt(diaryId));
-    
-    if (diary) {
-      // 处理心情数据
-      const moodOption = this.data.moodOptions.find(option => option.score === diary.mood_score) || this.data.moodOptions[4];
+  async loadDiaryDetail(diaryId) {
+    try {
+      console.log('详情页面 - 接收到的diaryId:', diaryId);
       
-      // 格式化时间
-      const createdDate = new Date(diary.created_at);
-      const updatedDate = new Date(diary.updated_at);
+      // 使用API获取日记详情
+      const diary = await diaryApi.getDiaryDetail(diaryId);
+      console.log('详情页面 - API返回的日记:', diary);
       
-      const formattedDiary = {
-        ...diary,
-        moodEmoji: moodOption.emoji,
-        moodText: moodOption.label,
-        createdTime: this.formatDateTime(createdDate),
-        updatedTime: this.formatDateTime(updatedDate),
-        isEdited: diary.created_at !== diary.updated_at
-      };
-      
-      this.setData({
-        diary: formattedDiary,
-        loading: false,
-        editContent: diary.content,
-        originalContent: diary.content
-      });
-    } else {
+      if (diary) {
+        // 处理心情数据，使用驼峰命名
+        const moodOption = this.data.moodOptions.find(option => option.score === diary.moodScore) || this.data.moodOptions[4];
+        
+        // 格式化时间，使用驼峰命名
+        const createdDate = parseDate(diary.createdAt);
+        const updatedDate = parseDate(diary.updatedAt);
+        
+        const formattedDiary = {
+          ...diary,
+          moodEmoji: moodOption.emoji,
+          moodText: moodOption.label,
+          createdTime: this.formatDateTime(createdDate),
+          updatedTime: this.formatDateTime(updatedDate),
+          isEdited: diary.createdAt !== diary.updatedAt
+        };
+        
+        this.setData({
+          diary: formattedDiary,
+          loading: false,
+          editContent: diary.content,
+          originalContent: diary.content
+        });
+      } else {
+        throw new Error('日记不存在');
+      }
+    } catch (error) {
+      console.error('加载日记详情失败:', error);
       wx.showToast({
-        title: '日记不存在',
+        title: '加载日记失败',
         icon: 'error'
       });
       setTimeout(() => {
@@ -167,19 +191,34 @@ Page({
   /**
    * 保存编辑
    */
-  saveEdit() {
-    // 这里可以添加保存到服务器的逻辑
-    this.setData({
-      'diary.content': this.data.editContent,
-      originalContent: this.data.editContent,
-      isEditing: false,
-      hasChanges: false,
-      isDirty: false
-    });
-    wx.showToast({
-      title: '保存成功',
-      icon: 'success'
-    });
+  async saveEdit() {
+    try {
+      // 使用API更新日记内容
+      const updateData = {
+        content: this.data.editContent
+      };
+      
+      await diaryApi.updateDiary(this.data.diary.diaryId, updateData);
+      
+      this.setData({
+        'diary.content': this.data.editContent,
+        originalContent: this.data.editContent,
+        isEditing: false,
+        hasChanges: false,
+        isDirty: false
+      });
+      
+      wx.showToast({
+        title: '保存成功',
+        icon: 'success'
+      });
+    } catch (error) {
+      console.error('保存日记失败:', error);
+      wx.showToast({
+        title: '保存失败',
+        icon: 'error'
+      });
+    }
   },
 
   /**
@@ -202,11 +241,11 @@ Page({
     const prevPage = pages[pages.length - 2];
     
     if (prevPage) {
-      // 调用上一页的编辑方法
+      // 调用上一页的编辑方法，使用正确的字段名
       prevPage.editDiary({
         currentTarget: {
           dataset: {
-            id: this.data.diary.diary_id
+            diaryId: this.data.diary.diaryId
           }
         }
       });
@@ -217,33 +256,59 @@ Page({
   /**
    * 删除日记
    */
-  deleteDiary() {
+  async deleteDiary() {
     wx.showModal({
       title: '确认删除',
       content: '确定要删除这篇日记吗？删除后无法恢复。',
       confirmColor: '#ff4757',
-      success: (res) => {
+      success: async (res) => {
         if (res.confirm) {
-          const diaryData = wx.getStorageSync('diaryData') || [];
-          const filteredData = diaryData.filter(diary => diary.diary_id !== this.data.diary.diary_id);
-          
-          wx.setStorageSync('diaryData', filteredData);
-          
-          wx.showToast({
-            title: '删除成功',
-            icon: 'success'
-          });
-          
-          // 通知上一页刷新数据
-          const pages = getCurrentPages();
-          const prevPage = pages[pages.length - 2];
-          if (prevPage && prevPage.loadDiaryData) {
-            prevPage.loadDiaryData();
+          try {
+            // 使用API删除日记，使用正确的字段名
+            await diaryApi.deleteDiary(this.data.diary.diaryId);
+            
+            // 清除缓存，确保获取最新数据
+            const { dataService } = require('../../../../utils/apiService.js');
+            dataService.clearAllCache();
+            
+            wx.showToast({
+              title: '删除成功',
+              icon: 'success'
+            });
+            
+            // 通知上一页刷新数据
+            const pages = getCurrentPages();
+            const prevPage = pages[pages.length - 2];
+            if (prevPage) {
+              // 检查上一页是否有loadDiaryData方法（日历页面）
+              if (prevPage.loadDiaryData) {
+                // 立即从上一页数据中移除已删除的日记
+                if (prevPage.data && prevPage.data.diaryData) {
+                  const updatedDiaryData = prevPage.data.diaryData.filter(item => item.diaryId !== this.data.diary.diaryId);
+                  prevPage.setData({ diaryData: updatedDiaryData });
+                  // 更新日历和过滤后的日记列表
+                  if (prevPage.updateCalendarWithDiaries) prevPage.updateCalendarWithDiaries();
+                  if (prevPage.filterDiaries) prevPage.filterDiaries();
+                }
+                // 异步刷新完整数据，不使用缓存
+                 prevPage.loadDiaryData(false);
+              }
+              // 检查是否有loadDiaries方法（其他页面）
+              else if (prevPage.loadDiaries) {
+                prevPage.loadDiaries(false); // 强制刷新，不使用缓存
+              }
+            }
+            
+            setTimeout(() => {
+              wx.navigateBack();
+            }, 500); // 缩短延迟时间，让用户更快看到删除效果
+          } catch (error) {
+            console.error('删除日记失败:', error);
+            wx.showToast({
+              title: '删除失败',
+              icon: 'error'
+            });
           }
-          
-          setTimeout(() => {
-            wx.navigateBack();
-          }, 1000);
         }
       }
     });
